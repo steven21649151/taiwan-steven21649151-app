@@ -1,0 +1,750 @@
+{
+ "_meta": {
+  "version": "1.0",
+  "updated": "2026-12-25",
+  "source": "10_詳細行程_v1.md",
+  "cost": "新台幣，三個人合計",
+  "restLeg": "對應 rest.json 的 legs[].id"
+ },
+ "budget": {
+  "totalTwd": 16200,
+  "asOf": "2026-12-25",
+  "source": "10_詳細行程_v1.md「04 預算」",
+  "note": "三個人合計，全部新台幣",
+  "lines": [
+   {
+    "label": "住宿兩晚（1,600＋2,600）",
+    "short": "住宿",
+    "twd": 4200,
+    "prepaid": true
+   },
+   {
+    "label": "餐費（三人）",
+    "twd": 4950
+   },
+   {
+    "label": "門票（三人都算全票）",
+    "twd": 2430
+   },
+   {
+    "label": "油錢（約 750 公里）",
+    "twd": 1800
+   },
+   {
+    "label": "國道通行費",
+    "twd": 700
+   },
+   {
+    "label": "停車",
+    "twd": 620
+   },
+   {
+    "label": "伴手禮、零食",
+    "twd": 1500
+   }
+  ]
+ },
+ "days": [
+  {
+   "n": 1,
+   "date": "2027-01-27",
+   "weekday": "三",
+   "kanji": "南",
+   "title": "一路開到台南，慢慢逛安平",
+   "summary": "早上分四段開，每一段後面都有休息站。奇美博物館星期三公休，所以排安平。",
+   "costEstimate": {
+    "min": 2300,
+    "max": 3500
+   },
+   "tipIds": [],
+   "items": [
+    {
+     "id": "d1-01",
+     "time": "06:40",
+     "endTime": "07:00",
+     "segment": "morning",
+     "kind": "free",
+     "title": "出發前：上廁所、檢查東西",
+     "desc": "外套放後座，不要塞進後車廂最裡面；行李放穩。身分證每個人都帶正本。"
+    },
+    {
+     "id": "d1-02",
+     "time": "07:00",
+     "endTime": "08:05",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "大安區 → 湖口服務區",
+     "transit": {
+      "mode": "car",
+      "detail": "國道 1 號往南，約 80 公里。早點出門可以避開上班車潮",
+      "minutes": 65
+     },
+     "restLeg": "d1-a",
+     "mapQuery": "湖口服務區",
+     "cost": {
+      "min": 310,
+      "max": 330
+     },
+     "pay": "etc"
+    },
+    {
+     "id": "d1-03",
+     "time": "08:05",
+     "endTime": "08:20",
+     "segment": "morning",
+     "kind": "free",
+     "title": "休息：湖口服務區",
+     "desc": "第一次休息 15 分鐘，早餐沒吃的在這裡買。",
+     "mapQuery": "湖口服務區",
+     "links": [
+      {
+       "href": "#/tools/rest",
+       "label": "看全部休息站"
+      }
+     ]
+    },
+    {
+     "id": "d1-04",
+     "time": "08:20",
+     "endTime": "09:10",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "湖口 → 泰安服務區",
+     "transit": {
+      "mode": "car",
+      "detail": "國道 1 號往南，約 73 公里",
+      "minutes": 50
+     },
+     "restLeg": "d1-b",
+     "mapQuery": "泰安服務區"
+    },
+    {
+     "id": "d1-05",
+     "time": "09:10",
+     "endTime": "09:20",
+     "segment": "morning",
+     "kind": "free",
+     "title": "休息：泰安服務區",
+     "desc": "上個廁所、爸爸下車走一走，10 分鐘就好。",
+     "mapQuery": "泰安服務區",
+     "links": [
+      {
+       "href": "#/tools/rest",
+       "label": "看全部休息站"
+      }
+     ]
+    },
+    {
+     "id": "d1-06",
+     "time": "09:20",
+     "endTime": "10:10",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "泰安 → 西螺服務區",
+     "transit": {
+      "mode": "car",
+      "detail": "國道 1 號往南，約 70 公里",
+      "minutes": 50
+     },
+     "restLeg": "d1-c",
+     "mapQuery": "西螺服務區"
+    },
+    {
+     "id": "d1-07",
+     "time": "10:10",
+     "endTime": "10:25",
+     "segment": "morning",
+     "kind": "free",
+     "title": "休息：西螺服務區",
+     "desc": "最後一次長休息，買點飲料。",
+     "mapQuery": "西螺服務區",
+     "links": [
+      {
+       "href": "#/tools/rest",
+       "label": "看全部休息站"
+      }
+     ]
+    },
+    {
+     "id": "d1-08",
+     "time": "10:25",
+     "endTime": "12:00",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "西螺 → 台南安平",
+     "transit": {
+      "mode": "car",
+      "detail": "約 125 公里，今天最長的一段。中間經過**新營服務區**，累了或想上廁所就停",
+      "minutes": 95
+     },
+     "restLeg": "d1-d",
+     "mapQuery": "文章牛肉湯 安平總店"
+    },
+    {
+     "id": "d1-09",
+     "time": "12:00",
+     "endTime": "13:00",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：文章牛肉湯",
+     "spotId": "wenzhang",
+     "cost": {
+      "min": 700,
+      "max": 1000
+     },
+     "pay": "cash",
+     "alts": [
+      "zhoushi"
+     ]
+    },
+    {
+     "id": "d1-10",
+     "time": "13:10",
+     "endTime": "14:30",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "安平樹屋・德記洋行",
+     "spotId": "anping-treehouse",
+     "cost": {
+      "min": 140,
+      "max": 210
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5 分，停好車之後古堡、老街都用走的",
+      "minutes": 5
+     }
+    },
+    {
+     "id": "d1-11",
+     "time": "14:40",
+     "endTime": "15:30",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "安平古堡",
+     "spotId": "anping-fort",
+     "cost": {
+      "min": 140,
+      "max": 210
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "走路約 8 分",
+      "minutes": 8
+     }
+    },
+    {
+     "id": "d1-12",
+     "time": "15:35",
+     "endTime": "16:15",
+     "segment": "afternoon",
+     "kind": "shopping",
+     "title": "安平老街",
+     "spotId": "anping-street",
+     "cost": {
+      "min": 0,
+      "max": 300
+     },
+     "transit": {
+      "mode": "walk",
+      "detail": "就在古堡旁邊",
+      "minutes": 3
+     }
+    },
+    {
+     "id": "d1-13",
+     "time": "16:40",
+     "endTime": "17:30",
+     "segment": "afternoon",
+     "kind": "hotel",
+     "title": "入住 4 Design Inn，休息一下",
+     "spotId": "hotel-4design",
+     "transit": {
+      "mode": "car",
+      "detail": "約 15–20 分，下班時間會塞一點",
+      "minutes": 20
+     },
+     "tips": [
+      "沒有停車場，先請人下車辦入住，再去找停車位",
+      "開了一天車，爸爸先躺一下"
+     ],
+     "booking": {
+      "required": true,
+      "packId": "pk-call-4d",
+      "note": "入住時間和停車還沒確認，出發前打 **0982-050400** 問"
+     }
+    },
+    {
+     "id": "d1-14",
+     "time": "17:45",
+     "endTime": "18:35",
+     "segment": "night",
+     "kind": "sight",
+     "title": "赤崁樓看點燈",
+     "spotId": "chihkan",
+     "cost": {
+      "min": 105,
+      "max": 210
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "走路約 15 分（估計，照導航為準），不想走就開車",
+      "minutes": 15
+     }
+    },
+    {
+     "id": "d1-15",
+     "time": "18:45",
+     "endTime": "19:40",
+     "segment": "night",
+     "kind": "meal",
+     "title": "晚餐：度小月擔仔麵",
+     "spotId": "duhsiaoyueh",
+     "cost": {
+      "min": 450,
+      "max": 750
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 10–15 分",
+      "minutes": 12
+     },
+     "alts": [
+      "aming"
+     ],
+     "cutoff": {
+      "time": "19:00",
+      "label": "前要入座，19:50 打烊"
+     }
+    },
+    {
+     "id": "d1-16",
+     "time": "20:15",
+     "endTime": "21:00",
+     "segment": "night",
+     "kind": "free",
+     "title": "回民宿早點睡",
+     "desc": "明天要開山路，爸爸睡飽最重要。"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2027-01-28",
+   "weekday": "四",
+   "kanji": "山",
+   "title": "鳳梨酥、紫南宮，下午上杉林溪",
+   "summary": "一路往山上走，每段都在一小時左右。記得 16:15 前離開杉林溪，山路沒有路燈。",
+   "costEstimate": {
+    "min": 4100,
+    "max": 5500
+   },
+   "tipIds": [],
+   "items": [
+    {
+     "id": "d2-01",
+     "time": "07:20",
+     "endTime": "08:00",
+     "segment": "morning",
+     "kind": "meal",
+     "title": "早餐：一味品碗粿",
+     "spotId": "yiweipin",
+     "cost": {
+      "min": 200,
+      "max": 280
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "民宿過去約 5–10 分",
+      "minutes": 8
+     }
+    },
+    {
+     "id": "d2-02",
+     "time": "08:05",
+     "endTime": "08:20",
+     "segment": "morning",
+     "kind": "free",
+     "title": "加滿油再出發",
+     "cost": {
+      "min": 800,
+      "max": 1000
+     },
+     "pay": "card",
+     "desc": "上山後加油站很少，在台南市區先加滿，順便上廁所。",
+     "mapQuery": "加油站"
+    },
+    {
+     "id": "d2-03",
+     "time": "08:20",
+     "endTime": "09:40",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "台南 → 旺萊山",
+     "transit": {
+      "mode": "car",
+      "detail": "約 1 小時 10 分，多抓 10 分。走國道 1 號就停**新營**，走國道 3 號就停**東山**",
+      "minutes": 75
+     },
+     "restLeg": "d2-a",
+     "mapQuery": "旺萊山愛情大草原",
+     "cost": {
+      "min": 100,
+      "max": 140
+     },
+     "pay": "etc"
+    },
+    {
+     "id": "d2-04",
+     "time": "09:40",
+     "endTime": "10:35",
+     "segment": "morning",
+     "kind": "shopping",
+     "title": "旺萊山吃鳳梨酥",
+     "spotId": "wonglaishan",
+     "cost": {
+      "min": 300,
+      "max": 800
+     },
+     "pay": "card"
+    },
+    {
+     "id": "d2-05",
+     "time": "10:35",
+     "endTime": "11:20",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "旺萊山 → 竹山紫南宮",
+     "transit": {
+      "mode": "car",
+      "detail": "約 45 分，中間有**古坑服務區**",
+      "minutes": 45
+     },
+     "restLeg": "d2-b",
+     "mapQuery": "竹山紫南宮"
+    },
+    {
+     "id": "d2-06",
+     "time": "11:20",
+     "endTime": "12:20",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：甕缸雞",
+     "spotId": "chicken35",
+     "cost": {
+      "min": 900,
+      "max": 1200
+     },
+     "pay": "cash"
+    },
+    {
+     "id": "d2-07",
+     "time": "12:20",
+     "endTime": "12:55",
+     "segment": "noon",
+     "kind": "sight",
+     "title": "紫南宮",
+     "spotId": "zinan",
+     "cost": {
+      "min": 0,
+      "max": 0
+     },
+     "pay": "free",
+     "transit": {
+      "mode": "walk",
+      "detail": "就在旁邊",
+      "minutes": 3
+     },
+     "tips": [
+      "**上山前最後一個大廁所，每個人都去上**",
+      "要求發財金的人帶身分證正本"
+     ]
+    },
+    {
+     "id": "d2-08",
+     "time": "12:55",
+     "endTime": "14:10",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "紫南宮 → 杉林溪",
+     "transit": {
+      "mode": "car",
+      "detail": "約 1 小時 10 分，後半段都是彎路。容易暈車的先吃藥、坐前面",
+      "minutes": 72
+     },
+     "restLeg": "d2-c",
+     "mapQuery": "杉林溪森林生態渡假園區"
+    },
+    {
+     "id": "d2-09",
+     "time": "14:10",
+     "endTime": "16:15",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "杉林溪：看花、走瀑布",
+     "spotId": "sunlinksea",
+     "cost": {
+      "min": 1000,
+      "max": 1150
+     },
+     "pay": "cash",
+     "cutoff": {
+      "time": "16:15",
+      "label": "要開車下山，天黑前到民宿"
+     },
+     "tips": [
+      "票價是三個人加停車，**收費站只收現金**",
+      "遊園車停駛，照體力走，不用勉強走到底"
+     ],
+     "guideId": "mountain-drive"
+    },
+    {
+     "id": "d2-10",
+     "time": "16:15",
+     "endTime": "16:50",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "杉林溪 → 溪頭聖馬洛民宿",
+     "transit": {
+      "mode": "car",
+      "detail": "約 32 分，下坡用低速檔，不要一直踩煞車",
+      "minutes": 32
+     },
+     "restLeg": "d2-d",
+     "mapQuery": "溪頭聖馬洛民宿"
+    },
+    {
+     "id": "d2-11",
+     "time": "16:50",
+     "endTime": "17:20",
+     "segment": "afternoon",
+     "kind": "hotel",
+     "title": "入住聖馬洛民宿",
+     "spotId": "hotel-saintmalo",
+     "booking": {
+      "required": true,
+      "packId": "pk-call-sm",
+      "note": "入住時間、停車、早餐時間出發前打 **049-2612628** 確認"
+     }
+    },
+    {
+     "id": "d2-12",
+     "time": "17:30",
+     "endTime": "18:20",
+     "segment": "night",
+     "kind": "shopping",
+     "title": "妖怪村",
+     "spotId": "monster-village",
+     "cost": {
+      "min": 0,
+      "max": 300
+     },
+     "transit": {
+      "mode": "car",
+      "detail": "很近，走路或開車都可以，問民宿哪個好走",
+      "minutes": 5
+     },
+     "cutoff": {
+      "time": "19:00",
+      "label": "前後商店就陸續關了"
+     }
+    },
+    {
+     "id": "d2-13",
+     "time": "18:20",
+     "endTime": "19:20",
+     "segment": "night",
+     "kind": "meal",
+     "title": "晚餐：在妖怪村吃",
+     "spotId": "monster-dinner",
+     "cost": {
+      "min": 800,
+      "max": 1200
+     },
+     "pay": "cash",
+     "tips": [
+      "平日晚上選擇不多，入住時先問民宿老闆哪家有開"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2027-01-29",
+   "weekday": "五",
+   "kanji": "歸",
+   "title": "溪頭散步，回宜蘭老家",
+   "summary": "早上走溪頭，午餐後開車回宜蘭。進雪山隧道前記得在石碇上廁所。",
+   "costEstimate": {
+    "min": 2300,
+    "max": 3400
+   },
+   "tipIds": [],
+   "items": [
+    {
+     "id": "d3-01",
+     "time": "07:30",
+     "endTime": "08:15",
+     "segment": "morning",
+     "kind": "meal",
+     "title": "民宿早餐",
+     "pay": "paid",
+     "desc": "房價已經含早餐。吃完把行李搬上車再去溪頭。"
+    },
+    {
+     "id": "d3-02",
+     "time": "08:30",
+     "endTime": "11:00",
+     "segment": "morning",
+     "kind": "sight",
+     "title": "溪頭：大學池和竹林",
+     "spotId": "xitou",
+     "cost": {
+      "min": 550,
+      "max": 930
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5 分",
+      "minutes": 5
+     },
+     "tips": [
+      "票價是三個人加停車，65 歲以上只要 NT$40",
+      "走到大學池再折返，大約兩個小時"
+     ]
+    },
+    {
+     "id": "d3-03",
+     "time": "11:00",
+     "endTime": "11:20",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "溪頭 → 鹿谷吃午餐",
+     "transit": {
+      "mode": "car",
+      "detail": "下山約 20 分（估計）",
+      "minutes": 20
+     },
+     "restLeg": "d3-a",
+     "mapQuery": "菇神 鹿谷店 中正路二段350號"
+    },
+    {
+     "id": "d3-04",
+     "time": "11:20",
+     "endTime": "12:20",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：菇神香菇雞鍋",
+     "spotId": "gushen",
+     "cost": {
+      "min": 1000,
+      "max": 1400
+     },
+     "pay": "cash",
+     "alts": [
+      "chicken35-lugu"
+     ],
+     "tips": [
+      "**吃完每個人都上廁所**，下一站要開一個多小時"
+     ]
+    },
+    {
+     "id": "d3-05",
+     "time": "12:20",
+     "endTime": "13:45",
+     "segment": "noon",
+     "kind": "transit",
+     "title": "鹿谷 → 西湖服務區",
+     "transit": {
+      "mode": "car",
+      "detail": "約 1 小時 25 分。國道 3 號往北，中間有**南投**、**清水**兩個服務區可以先停",
+      "minutes": 85
+     },
+     "restLeg": "d3-b",
+     "mapQuery": "西湖服務區",
+     "cost": {
+      "min": 260,
+      "max": 290
+     },
+     "pay": "etc"
+    },
+    {
+     "id": "d3-06",
+     "time": "13:45",
+     "endTime": "14:05",
+     "segment": "afternoon",
+     "kind": "free",
+     "title": "休息：西湖服務區",
+     "desc": "休息 20 分鐘，爸爸喝杯咖啡。",
+     "mapQuery": "西湖服務區",
+     "links": [
+      {
+       "href": "#/tools/rest",
+       "label": "看全部休息站"
+      }
+     ]
+    },
+    {
+     "id": "d3-07",
+     "time": "14:05",
+     "endTime": "15:25",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "西湖 → 石碇服務區",
+     "transit": {
+      "mode": "car",
+      "detail": "約 1 小時 17 分。中間有**寶山**、**關西**、**木柵**可以停",
+      "minutes": 77
+     },
+     "restLeg": "d3-c",
+     "mapQuery": "石碇服務區"
+    },
+    {
+     "id": "d3-08",
+     "time": "15:25",
+     "endTime": "15:40",
+     "segment": "afternoon",
+     "kind": "free",
+     "title": "休息：石碇服務區",
+     "desc": "**進雪山隧道前最後一個廁所**，不想上也去上。隧道將近 13 公里，裡面不能停。",
+     "mapQuery": "石碇服務區",
+     "links": [
+      {
+       "href": "#/tools/rest",
+       "label": "看全部休息站"
+      }
+     ]
+    },
+    {
+     "id": "d3-09",
+     "time": "15:40",
+     "endTime": "16:20",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "石碇 → 宜蘭壯圍老家",
+     "transit": {
+      "mode": "car",
+      "detail": "約 32 分，多抓一點給星期五的車潮",
+      "minutes": 32
+     },
+     "restLeg": "d3-d"
+    },
+    {
+     "id": "d3-10",
+     "time": "16:20",
+     "endTime": null,
+     "segment": "afternoon",
+     "kind": "free",
+     "title": "回到老家",
+     "desc": "三天平安開完。晚到的話，星期五傍晚國道 5 號往宜蘭會塞，記得先看 1968。"
+    }
+   ]
+  }
+ ]
+}

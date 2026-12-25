@@ -1,0 +1,164 @@
+{
+ "groups": [
+  {
+   "key": "before",
+   "label": "出發前要辦的事",
+   "note": "照日期做，最上面的先做",
+   "items": [
+    {
+     "id": "pk-call-4d",
+     "text": "打給 4 Design Inn 確認入住",
+     "deadline": "2027-01-13",
+     "detail": "**0982-050400**（10:00–20:00）。問：幾點可以入住、車停哪裡最近、三個人的房型和床、晚到怎麼進門。",
+     "critical": true
+    },
+    {
+     "id": "pk-call-sm",
+     "text": "打給聖馬洛民宿確認入住",
+     "deadline": "2027-01-13",
+     "detail": "**049-2612628**。問：幾點可以入住、停車位、早餐可不可以 07:30 吃、房間有沒有暖氣、附近晚餐哪家有開。",
+     "critical": true
+    },
+    {
+     "id": "pk-cancel-sm",
+     "text": "最後一天免費取消聖馬洛（要取消才需要）",
+     "deadline": "2027-01-20",
+     "detail": "訂房截圖寫 1/20 23:59 前可以免費取消，之後會收全額。先看一下天氣再決定。",
+     "critical": true
+    },
+    {
+     "id": "pk-cancel-4d",
+     "text": "最後一天免費取消 4 Design Inn（要取消才需要）",
+     "deadline": "2027-01-23",
+     "detail": "訂房截圖寫 1/23 23:59 前可以免費取消。",
+     "critical": true
+    },
+    {
+     "id": "pk-car",
+     "text": "檢查車子",
+     "deadline": "2027-01-23",
+     "detail": "輪胎胎壓和胎紋、煞車、雨刷、冷卻水、大燈和霧燈。要開山路，煞車最重要。",
+     "critical": true
+    },
+    {
+     "id": "pk-etag",
+     "text": "確認 eTag 餘額夠 NT$1,000",
+     "deadline": "2027-01-25"
+    },
+    {
+     "id": "pk-sunlink",
+     "text": "看杉林溪公告",
+     "deadline": "2027-01-26",
+     "detail": "看步道、花況、遊園車有沒有恢復，電話 049-2611217。"
+    },
+    {
+     "id": "pk-weather",
+     "text": "看天氣，決定一般版或雨天版",
+     "deadline": "2027-01-26"
+    },
+    {
+     "id": "pk-gas",
+     "text": "加滿油、領現金",
+     "deadline": "2027-01-26",
+     "detail": "現金帶 NT$8,000–10,000。"
+    },
+    {
+     "id": "pk-app",
+     "text": "三個人的手機都裝好這個 App",
+     "deadline": "2027-01-26",
+     "detail": "用手機開網址，選「加入主畫面」。先在有網路的地方打開一次，之後沒訊號也看得到行程。"
+    }
+   ]
+  },
+  {
+   "key": "bag",
+   "label": "隨身包",
+   "items": [
+    {
+     "id": "pk-id",
+     "text": "身分證正本、健保卡",
+     "detail": "求發財金、65 歲優待票要用；生病看醫生要健保卡。",
+     "critical": true
+    },
+    {
+     "id": "pk-license",
+     "text": "駕照、行照",
+     "critical": true
+    },
+    {
+     "id": "pk-cash",
+     "text": "現金和信用卡"
+    },
+    {
+     "id": "pk-meds",
+     "text": "平常吃的藥、暈車藥、止痛藥"
+    },
+    {
+     "id": "pk-tissue",
+     "text": "面紙、濕紙巾",
+     "detail": "山上廁所不一定有衛生紙。"
+    },
+    {
+     "id": "pk-power",
+     "text": "行動電源"
+    }
+   ]
+  },
+  {
+   "key": "car",
+   "label": "放車上",
+   "items": [
+    {
+     "id": "pk-carcharger",
+     "text": "車用充電器、手機架"
+    },
+    {
+     "id": "pk-water",
+     "text": "水和小點心"
+    },
+    {
+     "id": "pk-bags",
+     "text": "塑膠袋（暈車、垃圾）"
+    },
+    {
+     "id": "pk-umbrella",
+     "text": "雨傘、輕便雨衣"
+    },
+    {
+     "id": "pk-torch",
+     "text": "手電筒"
+    },
+    {
+     "id": "pk-triangle",
+     "text": "三角警示牌",
+     "detail": "確認還在後車廂。"
+    }
+   ]
+  },
+  {
+   "key": "clothes",
+   "label": "行李",
+   "items": [
+    {
+     "id": "pk-coat",
+     "text": "厚外套、帽子（放後座）",
+     "detail": "山上比台南冷很多。",
+     "critical": true
+    },
+    {
+     "id": "pk-shoes",
+     "text": "好走、不會滑的鞋"
+    },
+    {
+     "id": "pk-clothes",
+     "text": "兩天換洗衣物"
+    },
+    {
+     "id": "pk-toiletries",
+     "text": "牙刷、盥洗用品",
+     "detail": "民宿不一定有，打電話時順便問。"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+/* ============================================================
+   頁首的三日全景長卷（適中、華麗才有）
+   圖在 js/lib/panorama.js，這裡只管顏色和位置；山夜換成夜景（窗戶亮燈）。
+   ============================================================ */
+:root {
+  --z-line: #3C5247; --z-thin: rgba(60, 82, 71, .38); --z-ink: #3A2F2D;
+  --z-roof: #8C9DA0; --z-bark: #B08F78; --z-wall: #FFFCF1; --z-stone: #CDD3C8; --z-dark: #5C6E72;
+  --z-red: #CF6A4C; --z-tr: #C9573A; --z-gold: #F0C04C; --z-goldd: #A87C22; --z-tan: #DDBB97;
+  --z-green: #86B577; --z-green2: #B5D29A; --z-pine: #5F936C; --z-leaf: #79AD62; --z-tea: #9CC47E;
+  --z-water: #BFDCDC; --z-wave: #6FA3A8; --z-sea: #8FC3C9; --z-sea-l: #F3FAFA; --z-shark: #7E99A3;
+  --z-deer: #D3A67D; --z-lion: #A9BDB2; --z-lion2: #C6D4C9; --z-mouth: #B4505A;
+  --z-m1: #CFE1D8; --z-m2: #B4D0C0; --z-ground: #DDE6C8; --z-path: #E9DACB;
+  --z-mist: #FBFDF8; --z-mist-o: #FBFDF8; --z-cloud: #8FBC78; --z-cloud-o: #5F936C;
+  --z-win: #7B6A66; --z-ume: #F0AEB8; --z-umew: #FFFAF6;
+  --sky-a: #CDE5E6; --sky-b: #F4F6E6; --z-fox: #FFFCF1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --z-line: #0F0D10; --z-thin: rgba(0, 0, 0, .34); --z-ink: #0F0D10;
+    --z-roof: #3B4A52; --z-bark: #4B3A34; --z-wall: #6C5F5C; --z-stone: #463C3B; --z-dark: #26323A;
+    --z-red: #B4505A; --z-tr: #B24A44; --z-gold: #D9A941; --z-goldd: #7C5A16; --z-tan: #6E5747;
+    --z-green: #46614B; --z-green2: #587458; --z-pine: #33493D; --z-leaf: #4E6B4C; --z-tea: #3E5640;
+    --z-water: #26323D; --z-wave: #5C7480; --z-sea: #2F4552; --z-sea-l: #6E8B97; --z-shark: #4C6470;
+    --z-deer: #7F604A; --z-lion: #4F625C; --z-lion2: #61756D; --z-mouth: #6E2932;
+    --z-m1: #1A2C28; --z-m2: #17261F; --z-ground: #1F3027; --z-path: #2C4035;
+    --z-mist: #21332B; --z-mist-o: #21332B; --z-cloud: #2F5139; --z-cloud-o: #456B4C;
+    --z-win: #FFD27A; --z-ume: #C98391; --z-umew: #D8C7C6;
+    --sky-a: #0E1B22; --sky-b: #1B2D27; --z-fox: #D8CDC8;
+  }
+}
+:root[data-theme="dark"] {
+  --z-line: #0F0D10; --z-thin: rgba(0, 0, 0, .34); --z-ink: #0F0D10;
+  --z-roof: #3B4A52; --z-bark: #4B3A34; --z-wall: #6C5F5C; --z-stone: #463C3B; --z-dark: #26323A;
+  --z-red: #B4505A; --z-tr: #B24A44; --z-gold: #D9A941; --z-goldd: #7C5A16; --z-tan: #6E5747;
+  --z-green: #46614B; --z-green2: #587458; --z-pine: #33493D; --z-leaf: #4E6B4C; --z-tea: #3E5640;
+  --z-water: #26323D; --z-wave: #5C7480; --z-sea: #2F4552; --z-sea-l: #6E8B97; --z-shark: #4C6470;
+  --z-deer: #7F604A; --z-lion: #4F625C; --z-lion2: #61756D; --z-mouth: #6E2932;
+  --z-m1: #1A2C28; --z-m2: #17261F; --z-ground: #1F3027; --z-path: #2C4035;
+  --z-mist: #21332B; --z-mist-o: #21332B; --z-cloud: #2F5139; --z-cloud-o: #456B4C;
+  --z-win: #FFD27A; --z-ume: #C98391; --z-umew: #D8C7C6;
+  --sky-a: #0E1B22; --sky-b: #1B2D27; --z-fox: #D8CDC8;
+}
+
+/* ---------- 線條與填色 ---------- */
+.pano-l { stroke-linejoin: round; stroke-linecap: round; }
+.z-roof, .z-bark, .z-w, .z-stone, .z-r, .z-r2, .z-y, .z-t, .z-g, .z-gl, .z-pine, .z-deer, .z-lion, .z-lion2, .z-shark, .z-bridge, .z-door, .z-dark, .z-tr, .z-tea, .z-leaf { stroke: var(--z-line); stroke-width: 1; }
+.z-fox { fill: var(--z-fox); stroke: var(--z-line); stroke-width: 1; }
+.z-roof { fill: var(--z-roof); } .z-bark { fill: var(--z-bark); } .z-w { fill: var(--z-wall); } .z-stone { fill: var(--z-stone); }
+.z-r { fill: var(--z-red); } .z-r2 { fill: var(--z-tr); stroke-width: .6; } .z-y { fill: var(--z-gold); } .z-t { fill: var(--z-tan); }
+.z-g { fill: var(--z-green); } .z-gl { fill: var(--z-green2); } .z-pine { fill: var(--z-pine); } .z-deer { fill: var(--z-deer); }
+.z-lion { fill: var(--z-lion); } .z-lion2 { fill: var(--z-lion2); } .z-mouth { fill: var(--z-mouth); stroke: var(--z-line); stroke-width: 1; }
+.z-shark { fill: var(--z-shark); } .z-w0 { fill: var(--z-sea-l); opacity: .85; stroke: none; } .z-bridge { fill: var(--z-red); } .z-door { fill: var(--z-dark); }
+.z-dark { fill: var(--z-dark); } .z-tr { fill: var(--z-tr); stroke-width: .8; } .z-tea { fill: var(--z-tea); } .z-leaf { fill: var(--z-leaf); stroke-width: .7; }
+.z-ink { fill: var(--z-ink); } .z-k { fill: var(--z-ink); stroke: none; } .z-spot { fill: var(--z-wall); opacity: .9; }
+.z-line { fill: none; stroke: var(--z-line); stroke-width: 1; }
+.z-thin { fill: none; stroke: var(--z-thin); stroke-width: .7; } .z-thin2 { fill: none; stroke: var(--z-line); stroke-width: .7; }
+.z-trunk { fill: none; stroke: var(--z-line); stroke-width: 2; } .z-antler { fill: none; stroke: var(--z-line); stroke-width: 1.2; }
+.z-curl { fill: none; stroke: var(--z-line); stroke-width: 1.1; } .z-brow { fill: none; stroke: var(--z-line); stroke-width: 2.6; }
+.z-pil { fill: none; stroke: var(--z-bark); stroke-width: 1.6; } .z-pilr { fill: none; stroke: var(--z-tr); stroke-width: 1.5; }
+.z-goldline { fill: none; stroke: var(--z-gold); stroke-width: 1.4; } .z-goldd { fill: none; stroke: var(--z-goldd); stroke-width: .8; }
+.z-win { fill: none; stroke: var(--z-win); stroke-width: 2.4; stroke-linecap: butt; }
+.z-wave { fill: none; stroke: var(--z-wave); stroke-width: 1; } .z-trail { fill: none; stroke: var(--z-mist-o); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.z-grass { fill: none; stroke: var(--z-pine); stroke-width: 1.2; }
+.z-b0 { fill: var(--z-water); } .z-path { fill: var(--z-path); } .z-ground { fill: var(--z-ground); }
+.z-sea { fill: var(--z-sea); stroke: var(--z-sea-l); stroke-width: 1.4; } .z-sea2 { fill: none; stroke: var(--z-sea-l); stroke-width: 1.2; }
+.z-ume { fill: var(--z-ume); stroke: var(--z-line); stroke-width: .5; } .z-umew { fill: var(--z-umew); stroke: var(--z-line); stroke-width: .5; } .z-core { fill: var(--z-gold); }
+.z-m1 { fill: var(--z-m1); } .z-m2 { fill: var(--z-m2); }
+.z-mist { fill: var(--z-mist); }
+.z-hedge { fill: var(--z-cloud); stroke: var(--z-cloud-o); stroke-width: 1.2; }
+.z-reflect { opacity: .22; }
+
+/* ---------- 版面：長卷鋪在頁首底下，標題墊一朵白霧，預計總花費壓在茶園上 ---------- */
+.pano {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 34px;
+  overflow: hidden;
+  contain: strict;
+}
+/* 頁首下緣：一排花磚 */
+.pano::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--tile-strip) 0 0 / 12px 12px; border-top: 1px solid var(--frame); pointer-events: none; }
+.pano-sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-a), var(--sky-b) 82%); }
+.pano-one, .pano-l { position: absolute; left: 0; bottom: 0; width: 0; height: 200px; }
+.pano-one { will-change: transform; }
+.pano-one > .pano-l { transform: none; }
+[data-fx="c"] .pano-l { will-change: transform; }
+.pano-l { pointer-events: none; }
+.pano-l > svg { position: absolute; left: -300px; top: 0; display: block; max-width: none; }
+.pz { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pz > svg { display: block; overflow: visible; }
+.pz.pz-sea { pointer-events: none; }
+
+.hero.has-pano {
+  height: calc(214px + env(safe-area-inset-top, 0px));
+  padding: calc(12px + env(safe-area-inset-top, 0px)) var(--s4) 0;
+}
+.has-pano .hero-brand { position: relative; display: inline-flex; gap: var(--s2); padding: 0; pointer-events: none; }
+.has-pano .hero-brand > * { position: relative; }
+.has-pano .hero-brand > .brand-cloud { position: absolute; left: -16px; top: -4px; overflow: visible; }
+.has-pano .hero-stamp { top: calc(12px + env(safe-area-inset-top, 0px)); background: color-mix(in srgb, var(--z-mist) 86%, transparent); opacity: 1; }
+/* 預計總花費：膠囊壓在長卷下緣，明細在右邊兩行 */
+.has-pano .hero-total {
+  position: absolute; left: var(--s4); right: var(--s4); bottom: 4px;
+  margin: 0; flex-wrap: nowrap; align-items: flex-end; gap: var(--s2);
+  pointer-events: none;
+}
+.has-pano .hero-total > * { pointer-events: auto; }
+.has-pano .hero-total .ht-pill { flex: 0 0 auto; padding: var(--s1) 10px; gap: 6px; }
+.has-pano .hero-total .ht-v { font-size: var(--f-s); }
+.has-pano .hero-total .ht-sub { flex: 1 1 0; min-width: 0; line-height: 14px; }

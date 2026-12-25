@@ -1,0 +1,25 @@
+/* 休息站頁（js/views/rest.js）＋行程裡「這段想上廁所去哪」 */
+.rest-link { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin-top: 4px; padding: 0 10px; border: var(--bw) solid var(--rail-move); border-radius: 18px; background: var(--cat-transit); color: var(--indigo); font-size: var(--f-s); text-decoration: none; }
+.rest-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.rest-quick .btn { min-height: 48px; justify-content: center; gap: 6px; font-size: var(--f-m); }
+.rest-quick .rq-main { grid-column: 1 / -1; min-height: 60px; font-size: var(--f-l); }
+.rest-hint { margin-bottom: 16px; line-height: 1.6; }
+.rest-day { margin: 24px 0 8px; font-family: var(--dis); font-size: var(--f-l); color: var(--indigo); }
+.rest-leg { margin-bottom: 12px; padding: 12px; border: var(--bw) solid var(--frame); border-radius: var(--r-m); background: var(--card); box-shadow: var(--sh-s); scroll-margin-top: 130px; }
+.rest-leg.want { border-color: var(--accent); }
+.rest-leg.now { background: var(--accent-soft); border-color: var(--accent); }
+.rest-leg header { display: flex; align-items: baseline; gap: 8px; }
+.rest-leg header b { flex: 1; font-size: var(--f-m); }
+.rest-leg header .num { color: var(--mut); font-size: var(--f-s); white-space: nowrap; }
+.rest-now { margin: 4px 0 0; color: var(--accent-ink); font-weight: 700; font-size: var(--f-s); }
+.rest-leg ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.rest-leg li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--rule); }
+.rs-main { flex: 1; min-width: 0; }
+.rs-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: var(--f-m); }
+.rs-type { padding: 1px 8px; border-radius: 10px; background: var(--cat-free); color: var(--ink2); font-weight: 400; font-size: var(--f-xs); }
+[data-type="plan"] .rs-type { background: var(--cat-shop); }
+[data-type="last"] .rs-type { background: var(--accent); color: var(--accent-on); }
+.rs-where { margin-top: 2px; color: var(--mut); font-size: var(--f-s); }
+.rs-note { margin-top: 2px; font-size: var(--f-s); line-height: 1.6; }
+.rs-go { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; min-height: 52px; border: var(--bw) solid var(--frame); border-radius: var(--r-s); color: var(--indigo); font-size: var(--f-xs); text-decoration: none; }
+.rest-gap { display: flex; gap: 6px; margin: 4px 0 0; padding: 8px; border-radius: var(--r-s); background: var(--tip-bg); font-size: var(--f-s); line-height: 1.6; }

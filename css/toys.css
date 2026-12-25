@@ -1,0 +1,112 @@
+/* ============================================================
+   頁首長卷裡的小動畫（v1.5.0）：到站動一下、點一下會動、山夜的燈光、天空
+   只動 transform／opacity；沒人碰畫面 25 秒（html.still）全部暫停，省電。
+   ============================================================ */
+
+/* ---------- 到了那一天：小圖動一下（華麗版之後會繼續輕輕動） ---------- */
+.pz > svg { transform-origin: 50% 50%; }
+.pz-lan > svg { transform-origin: 50% 0; }
+.pz-car.on > svg { animation: car-in 1.6s var(--e-out) both; }
+[data-fx="c"] .pz-car.on > svg { animation: car-in 1.6s var(--e-out) both, car-idle 1.1s ease-in-out 1.6s infinite; }
+html:not([data-fx="off"]) .pz-car.play > svg { animation: car-go 1.8s cubic-bezier(.45, .1, .4, 1) both; }
+@keyframes car-in { from { transform: translateX(-210px); opacity: 0 } 30% { opacity: 1 } }
+@keyframes car-idle { 50% { transform: translateY(-1px) } }
+@keyframes car-go { 0% { transform: none } 45% { transform: translateX(230px) } 46% { transform: translateX(-280px) } 100% { transform: none } }
+
+.pz-lan.on > svg { animation: lan-swing 2.8s ease-in-out both; }
+[data-fx="c"] .pz-lan.on > svg { animation: lan-swing 2.8s ease-in-out both, lan-idle 3.8s ease-in-out 2.8s infinite; }
+html.still .pz > svg, html.still .pz *, html.still .pz-glow, html.still .pano-sky * { animation-play-state: paused !important; }
+
+@keyframes hover { 0%, 100% { transform: none } 50% { transform: translate(3px, -4px) rotate(-1.5deg) } }
+@keyframes lan-swing { 0%, 100% { transform: rotate(0) } 14% { transform: rotate(14deg) } 34% { transform: rotate(-10deg) } 54% { transform: rotate(6deg) } 76% { transform: rotate(-3deg) } }
+@keyframes lan-idle { 0%, 100% { transform: rotate(0) } 30% { transform: rotate(4deg) } 70% { transform: rotate(-4deg) } }
+
+/* ---------- 點一下 ---------- */
+.pz { cursor: pointer; }
+html:not([data-fx="off"]) .pz-lan.play > svg { animation: lan-swing 1.8s ease-in-out both; }
+
+/* 疊上去的小東西 */
+.tf { position: absolute; inset: 0; pointer-events: none; }
+.tf svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.tf-star { fill: #F4C64E; stroke: #fff; stroke-width: .6; opacity: 0; animation: twink .9s ease-out var(--d) both; }
+@keyframes twink { 0% { transform: scale(0) rotate(-60deg); opacity: 0 } 45% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(0) rotate(60deg); opacity: 0 } }
+.tf-drop { fill: var(--z-sea-l); stroke: var(--z-wave); stroke-width: .8; opacity: 0; animation: drop .8s ease-out var(--d) both; }
+@keyframes drop { 0% { transform: translate(0, 8px); opacity: 0 } 40% { transform: translate(calc(var(--x) * .7), -22px); opacity: 1 } 100% { transform: translate(var(--x), 16px); opacity: 0 } }
+.tf-leaf { fill: var(--z-leaf); stroke: var(--z-line); stroke-width: .5; opacity: 0; animation: leaf 1.6s ease-in var(--d) both; }
+@keyframes leaf { 0% { transform: none; opacity: 0 } 15% { opacity: 1 } 60% { transform: translate(calc(var(--x) * .6), 62px) rotate(120deg); opacity: 1 } 100% { transform: translate(var(--x), 122px) rotate(260deg); opacity: 0 } }
+.tf-leaf { transform-box: fill-box; transform-origin: center; }
+.tf-coin { position: absolute; left: 50%; top: -4px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #E9B184, #B9733F 70%); box-shadow: inset 0 0 0 2px #8F5329, inset 0 0 0 3.5px rgba(255, 226, 190, .5); display: flex; align-items: center; justify-content: center; color: #5E3214; font: 700 12px/1 var(--num); animation: coin 1.5s cubic-bezier(.3, .1, .6, 1) both; }
+.tf-coin b { color: inherit; }
+@keyframes coin { 0% { transform: translateY(34px) scale(.4) rotateY(0); opacity: 0 } 20% { opacity: 1 } 45% { transform: translateY(-30px) scale(1.1) rotateY(720deg); opacity: 1 } 72% { transform: translateY(-24px) scale(1.1) rotateY(1080deg); opacity: 1 } 100% { transform: translateY(30px) scale(.5) rotateY(1440deg); opacity: 0 } }
+
+/* 對話泡泡 */
+.toy-say {
+  position: absolute; z-index: 3;
+  padding: 3px 10px;
+  border: 1.25px solid var(--frame); border-radius: 12px;
+  background: var(--card); color: var(--ink);
+  font-family: var(--dis); font-size: var(--f-s); line-height: 1.5; white-space: nowrap;
+  pointer-events: none;
+}
+.toy-say::after {
+  content: ""; position: absolute; left: var(--tail, 50%); bottom: -5.5px;
+  width: 8px; height: 8px; margin-left: -4px;
+  background: var(--card); border: solid var(--frame); border-width: 0 1.25px 1.25px 0;
+  transform: rotate(45deg);
+}
+.toy-say.below::after { display: none; }
+html:not([data-fx="off"]) .toy-say { animation: say .26s var(--e-spring) both; }
+@keyframes say { from { transform: translateY(6px) scale(.7); opacity: 0 } }
+
+/* 每天最下面的小圖 */
+button.dc-art { width: 56px; height: 56px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html:not([data-fx="off"]) .dc-art.play svg { animation: art-wiggle .9s ease-in-out both; transform-origin: 50% 90%; }
+html:not([data-fx="off"]) .bubble.pop { animation: say .26s var(--e-out) both; }
+@keyframes art-wiggle { 0%, 100% { transform: none } 18% { transform: translateY(-9px) rotate(-7deg) } 40% { transform: translateY(0) rotate(7deg) } 60% { transform: translateY(-4px) rotate(-4deg) } 80% { transform: rotate(2deg) } }
+
+/* ---------- 山夜：窗、提燈、松明的燈光，微微閃爍 ----------
+   --lan-o 提燈光暈的亮度、--flick 要不要閃；白天提燈不亮，點一下才亮，夜裡相反 */
+:root { --glow-on: none; --lan-o: 0; --lan-tap: .95; --lan-paper: var(--z-wall); --lan-lit: #FFC978; --flick: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --glow-on: block; --lan-o: .8; --lan-tap: .1; --lan-paper: #E9C79A; --lan-lit: var(--z-wall); --flick: flicker; }
+}
+:root[data-theme="dark"] { --glow-on: block; --lan-o: .8; --lan-tap: .1; --lan-paper: #E9C79A; --lan-lit: var(--z-wall); --flick: flicker; }
+.pz-glow { display: var(--glow-on); pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 110, .62), rgba(255, 170, 84, .2) 58%, transparent); opacity: .74; }
+.pz-lan::before { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 190, 100, .75), rgba(255, 160, 80, .22) 55%, transparent); opacity: var(--lan-o); transition: opacity .35s ease-out; }
+.pz-lan .lan-f.z-w { fill: var(--lan-paper); }
+.pz-lan.lit::before { opacity: var(--lan-tap); }
+.pz-lan.lit .lan-f { fill: var(--lan-lit); }
+.pz-glow.on, .pz-lan.on:not(.lit)::before { animation: var(--flick) 5.2s linear var(--fd, 0s) infinite; }
+@keyframes flicker { 0%, 100% { opacity: .66 } 14% { opacity: .84 } 19% { opacity: .7 } 38% { opacity: .92 } 52% { opacity: .74 } 57% { opacity: .86 } 81% { opacity: .62 } 88% { opacity: .8 } }
+
+/* ---------- 天空：日、月、星 ---------- */
+.sk-orb { position: absolute; left: var(--orb-x, 66%); top: var(--orb-y, 16px); width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--orb, #F2B65A); opacity: .8; }
+.sk-stars { position: absolute; inset: 0 0 40%; display: none; }
+.sk-stars::before, .sk-stars::after { content: ""; position: absolute; inset: 0; }
+.sk-stars::before { background: radial-gradient(circle, #FFF3D8 0 1px, transparent 1.6px) 12px 18px / 97px 61px, radial-gradient(circle, #FFE9C4 0 .8px, transparent 1.4px) 58px 34px / 131px 73px; opacity: .8; }
+.sk-stars::after { background: radial-gradient(circle, #FFFFFF 0 1px, transparent 1.7px) 40px 8px / 151px 67px, radial-gradient(circle, #DCE6FF 0 .8px, transparent 1.4px) 90px 46px / 113px 59px; opacity: .65; }
+[data-fx="c"] .sk-stars::before { animation: starry 4.4s ease-in-out infinite alternate; }
+[data-fx="c"] .sk-stars::after { animation: starry 3.6s ease-in-out -1.8s infinite alternate; }
+@keyframes starry { from { opacity: .25 } to { opacity: .95 } }
+.pano[data-sky="night"] .sk-orb { background: transparent; box-shadow: inset -8px -3px 0 0 #E9C98B; opacity: .95; }
+.pano[data-sky="dawn"] { --sky-a: #F6DDC4; --sky-b: #F7F3DC; --orb: #F0907F; }
+.pano[data-sky="dusk"] { --sky-a: #C9D3DC; --sky-b: #FFD9BC; --orb: #EE7F62; }
+.pano[data-sky="night"] { --sky-a: #BFD0DC; --sky-b: #DDE9E2; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sk-stars { display: block; }
+  :root:not([data-theme="light"]) .sk-orb { background: transparent; box-shadow: inset -8px -3px 0 0 #F3E0AE; opacity: 1; }
+  :root:not([data-theme="light"]) .pano[data-sky] { --sky-a: #0E1B22; --sky-b: #1B2D27; }
+  :root:not([data-theme="light"]) .pano[data-sky="dusk"], :root:not([data-theme="light"]) .pano[data-sky="dawn"] { --sky-a: #142430; --sky-b: #3D3328; }
+}
+:root[data-theme="dark"] .sk-stars { display: block; }
+:root[data-theme="dark"] .sk-orb { background: transparent; box-shadow: inset -8px -3px 0 0 #F3E0AE; opacity: 1; }
+:root[data-theme="dark"] .pano[data-sky] { --sky-a: #0E1B22; --sky-b: #1B2D27; }
+:root[data-theme="dark"] .pano:is([data-sky="dusk"], [data-sky="dawn"]) { --sky-a: #142430; --sky-b: #3D3328; }
+
+/* 雨天版：天色轉灰，沒有日月星星 */
+html[data-weather="rain"] .pano, html[data-weather="rain"] .pano[data-sky] { --sky-a: #C6D1D6; --sky-b: #E9ECEB; --z-m1: #CFD9DA; --z-m2: #BECBCC; }
+html[data-weather="rain"] :is(.sk-orb, .sk-stars) { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-weather="rain"] .pano, :root:not([data-theme="light"])[data-weather="rain"] .pano[data-sky] { --sky-a: #13171C; --sky-b: #20262B; --z-m1: #20272D; --z-m2: #1B2126; }
+}
+:root[data-theme="dark"][data-weather="rain"] .pano, :root[data-theme="dark"][data-weather="rain"] .pano[data-sky] { --sky-a: #13171C; --sky-b: #20262B; --z-m1: #20272D; --z-m2: #1B2126; }

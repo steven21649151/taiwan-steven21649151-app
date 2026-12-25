@@ -1,0 +1,211 @@
+/* ============================================================
+   可以玩的（v1.5.0）：集章本、紀念戳章紀念頁、今日好籤、點得到的小插圖
+   ============================================================ */
+:root {
+  --brush: 'WenKaiTC', 'WenKaiTC', 'Kaiti TC', 'DFKai-SB', serif;
+  --shu-ink: #B4472A;         /* 朱泥 */
+  --washi: #FFFBF3;           /* 紀念頁、籤紙：深色模式也是紙的顏色 */
+  --washi-ink: #2A2424;
+  --washi-line: #E2D2BF;
+  --wood-a: #A9C983; --wood-b: #7FA662; --wood-c: #C6DDA0; --wood-l: #42653B;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shu-ink: #E98A68; --washi: #F3E9DB; } }
+:root[data-theme="dark"] { --shu-ink: #E98A68; --washi: #F3E9DB; }
+
+/* ---------- 圓戳 ---------- */
+.seal { display: block; overflow: visible; }
+.seal .sl-a { fill: none; stroke: var(--shu-ink); stroke-width: 3; }
+.seal .sl-b { fill: none; stroke: var(--shu-ink); stroke-width: 1.2; }
+.seal .sl-t { fill: var(--shu-ink); font-family: var(--dis); font-weight: 700; text-anchor: middle; }
+.seal .sl-f { fill: var(--bg); }
+.seal.solid .sl-a { fill: var(--shu-ink); }
+.seal.solid .sl-b { stroke: var(--bg); }
+.seal.solid .sl-t { fill: var(--bg); }
+
+/* ---------- 蓋印位：行程卡時間下面 ---------- */
+.stamp-slot {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  margin: 10px 0 0 auto; padding: 0;
+  border: 1.5px dashed color-mix(in srgb, var(--mut) 48%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mut);
+  -webkit-tap-highlight-color: transparent;
+}
+.stamp-slot .st-e { font-family: var(--dis); font-size: var(--f-s); line-height: 1; transform: rotate(var(--tilt, 0deg)); }
+.stamp-slot.on { border-color: transparent; }
+.stamp-slot.on .seal { transform: rotate(var(--tilt, 0deg)); }
+.stamp-slot.trial .seal { opacity: .72; }
+.stamp-slot.big { width: 64px; height: 64px; margin: 0 auto; }
+.stamp-slot.big .st-e { font-size: var(--f-m); }
+.spot-header.has-stamp { position: relative; padding-right: 76px; }
+.spot-header .stamp-slot { position: absolute; right: 0; top: 14px; margin: 0; }
+html:not([data-fx="off"]) .stamp-slot:active { transform: scale(.88); }
+html:not([data-fx="off"]) .stamp-slot.is-new .seal { animation: seal-soft .28s var(--e-out) both; }
+:is([data-fx="b"], [data-fx="c"]) .stamp-slot.is-new .seal { animation: seal-hit .46s cubic-bezier(.3, 0, .3, 1) both; }
+:is([data-fx="b"], [data-fx="c"]) .stamp-slot.is-new::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%;
+  border: 2px solid var(--shu-ink);
+  animation: seal-ring .6s ease-out .2s both;
+  pointer-events: none;
+}
+@keyframes seal-soft { from { transform: rotate(var(--tilt)) scale(1.25); opacity: 0 } }
+@keyframes seal-hit {
+  0% { transform: rotate(calc(var(--tilt) - 16deg)) translateY(-26px) scale(2.3); opacity: 0 }
+  30% { opacity: 1 }
+  46% { transform: rotate(var(--tilt)) scale(.86); }
+  62% { transform: rotate(var(--tilt)) scale(1.06); }
+  100% { transform: rotate(var(--tilt)) scale(1); }
+}
+@keyframes seal-ring { from { transform: scale(.7); opacity: .7 } to { transform: scale(1.75); opacity: 0 } }
+.card.thump { animation: thump .34s ease-out .17s; }
+@keyframes thump { 0%, 100% { transform: none } 25% { transform: translate(-1px, 2.5px) } 60% { transform: translate(.5px, -1px) } }
+
+/* ---------- 大張紀念頁 ---------- */
+dialog.goshuin, dialog.kuji {
+  width: min(92vw, 380px); max-width: none; max-height: 96dvh;
+  margin: auto; padding: var(--s3) 0;
+  border: 0; background: none; color: var(--ink);
+  overflow: visible auto; overscroll-behavior: contain;
+}
+dialog.goshuin::backdrop { background: rgba(14, 30, 23, .86); }
+dialog.kuji::backdrop { background: rgba(14, 34, 26, .64); }
+html:has(dialog:is(.goshuin, .kuji)[open]) { overflow: hidden; }
+.gs-paper {
+  position: relative;
+  width: min(74vw, 286px); aspect-ratio: 286 / 412;
+  margin: 0 auto;
+  background:
+    linear-gradient(90deg, rgba(120, 86, 60, .10), transparent 7% 93%, rgba(120, 86, 60, .08)),
+    radial-gradient(circle at 24% 18%, rgba(160, 130, 100, .10) 0 1px, transparent 2px) 0 0 / 31px 27px,
+    radial-gradient(circle at 70% 66%, rgba(160, 130, 100, .09) 0 1px, transparent 2px) 0 0 / 43px 37px,
+    var(--washi);
+  color: var(--washi-ink);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55), 0 0 0 1px rgba(90, 60, 40, .2);
+  --bg: var(--washi); --shu-ink: #B4472A;
+}
+.gs-paper { border: 14px solid transparent; background: linear-gradient(var(--washi), var(--washi)) padding-box, var(--tile-strip) 0 0 / 14px 14px border-box; }
+.gs-paper::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(30, 82, 69, .35); pointer-events: none; }
+.gs-note, .gs-date, .gs-name { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--dis); }
+.gs-note { top: 26px; font-size: 16px; letter-spacing: .3em; text-indent: .3em; color: #1E5245; }
+.gs-seal { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%) rotate(var(--tilt)); }
+.gs-seal .seal { opacity: .92; }
+.goshuin.trial .gs-seal .seal { opacity: .5; }
+.gs-name { bottom: 74px; font-weight: 700; font-size: min(34px, calc(220px / var(--n))); line-height: 1.2; color: #1E5245; }
+.gs-date { bottom: 34px; font-family: var(--num); font-size: 14px; letter-spacing: .04em; }
+.gs-name::after { content: ""; display: block; width: 40px; height: 2px; margin: 8px auto 0; background: #E0A32E; }
+.gs-cap { margin: var(--s3) 0 var(--s3); text-align: center; font-family: var(--dis); font-size: var(--f-m); line-height: 1.6; color: #F5F9F1; }
+.gs-cap span { font-family: var(--sans); font-size: var(--f-xs); color: #D5E2D6; }
+.gs-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+html:not([data-fx="off"]) dialog:is(.goshuin, .kuji)[open]::backdrop { animation: dlg-dim .24s ease-out both; }
+html:not([data-fx="off"]) .goshuin[open] .gs-paper { animation: paper-in .34s var(--e-out) both; }
+:is([data-fx="b"], [data-fx="c"]) .goshuin[open] .gs-seal .seal { animation: gs-seal .5s cubic-bezier(.3, 0, .3, 1) .18s both; }
+:is([data-fx="b"], [data-fx="c"]) .goshuin[open] :is(.gs-name, .gs-note, .gs-date) { animation: dlg-dim .4s ease-out .5s both; }
+@keyframes dlg-dim { from { opacity: 0 } }
+@keyframes paper-in { from { transform: translateY(26px) scale(.96); opacity: 0 } }
+@keyframes gs-seal { 0% { transform: scale(1.9); opacity: 0 } 45% { transform: scale(.94); opacity: .95 } 100% { transform: none } }
+
+/* ---------- 集章本 ---------- */
+.stp-top { display: flex; flex-direction: column; margin: 0 0 var(--s3); }
+.stp-branch, .pk-bam { margin: 0 -4px; min-height: 60px; }
+.pk-bam { margin: calc(-1 * var(--s3)) -4px 0; }
+.bam-grow { display: block; width: 100%; height: auto; overflow: visible; }
+.bam-grow .branch { fill: none; stroke: var(--branch); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bam-grow .bud { fill: var(--leaf2); stroke: var(--branch); stroke-width: 1; }
+.pg-k path { fill: var(--washi); stroke: var(--branch); stroke-width: .8; stroke-linejoin: round; }
+.pg-k text { font-family: var(--dis); font-size: 11px; font-weight: 700; text-anchor: middle; fill: var(--accent-ink); }
+.pg-k.trial { opacity: .7; }
+html:not([data-fx="off"]) .pg-b.pop { animation: bloom .7s var(--e-spring) .1s both; }
+:is([data-fx="b"], [data-fx="c"]) .pg-k { animation: knot-sway 3.2s ease-in-out 2 alternate; }
+@keyframes bloom { from { transform: scale(0) rotate(-70deg) } }
+@keyframes knot-sway { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
+.stp-sum { margin: var(--s2) 0 0; font-family: var(--dis); font-size: var(--f-s); color: var(--mut); }
+.stp-sum b { font-family: var(--num); font-size: var(--f-xl); color: var(--accent-ink); line-height: 1; }
+.stp-trial { display: inline-block; margin-left: var(--s2); padding: 0 var(--s2); border: 1px dashed var(--accent); border-radius: 999px; font-family: var(--sans); font-size: var(--f-pill); line-height: 18px; color: var(--accent-ink); vertical-align: 3px; }
+.stp-book { margin-top: var(--s4); border: var(--bw) solid var(--frame); border-radius: var(--r-s); overflow: hidden; background: var(--card); }
+/* 蛇腹折：一天一折，上緣有折線的陰影 */
+.stp-day { padding: var(--s3) var(--s3) var(--s4); background: linear-gradient(180deg, color-mix(in srgb, var(--frame) 16%, transparent), transparent 14px), var(--card); }
+.stp-day:nth-child(even) { background: linear-gradient(180deg, color-mix(in srgb, var(--frame) 12%, transparent), transparent 10px), var(--dayhead-to); }
+.stp-day + .stp-day { border-top: 1px solid var(--rule); }
+.stp-day header { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+.stp-k { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1.5px solid var(--accent); border-radius: 6px; color: var(--accent-ink); font-family: var(--dis); font-size: var(--f-m); font-weight: 700; }
+.stp-t b { font-family: var(--dis); font-size: var(--f-m); }
+.stp-t .num { margin-left: var(--s2); font-size: var(--f-xs); color: var(--mut); }
+.stp-c { margin-left: auto; font-size: var(--f-xs); font-weight: 600; color: var(--mut); }
+.stp-day.full .stp-c { padding: 2px var(--s2); border-radius: 4px; background: var(--accent); color: var(--accent-on); font-family: var(--dis); }
+.stp-day ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3) var(--s1); margin: 0; padding: 0; list-style: none; }
+.stp-day li { text-align: center; }
+.stp-day li > span { display: block; margin-top: var(--s1); font-size: var(--f-pill); line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.stp-day:nth-child(odd) .seal .sl-f, .stp-day:nth-child(odd) .seal.solid .sl-t { fill: var(--card); }
+.stp-foot { margin-top: var(--s3); line-height: 1.7; }
+
+/* ---------- 今日好籤 ---------- */
+.kuji-go {
+  display: flex; align-items: center; gap: var(--s3);
+  width: 100%; margin: 0 0 var(--s4); padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule); border-radius: var(--r-m);
+  background: var(--card); color: var(--ink); text-align: left;
+}
+.kuji-go .kg-t { flex: 1; min-width: 0; }
+.kuji-go b { display: block; font-family: var(--dis); font-size: var(--f-m); line-height: 1.4; }
+.kuji-go .kg-s { font-size: var(--f-xs); color: var(--mut); }
+.kuji-go .ic { color: var(--mut); }
+html:not([data-fx="off"]) .kuji-go:active .kj-mini { animation: tube-shake .4s linear infinite; }
+.kt-a { fill: var(--wood-a); } .kt-b { fill: var(--wood-c); } .kt-c { fill: var(--wood-b); } .kt-h { fill: #2C4528; }
+.kt-a, .kt-b, .kt-c { stroke: var(--wood-l); stroke-width: 1.2; stroke-linejoin: round; }
+.kt-c { stroke-width: 0; opacity: .55; }
+.kt-l { fill: none; stroke: var(--wood-l); stroke-width: 1; opacity: .7; }
+.kt-stick { fill: #F4DFC0; stroke: var(--wood-l); stroke-width: 1; }
+.kt-p { fill: #FFFBF3; stroke: #B4472A; stroke-width: 1.5; }
+.kt-t { font-family: var(--dis); font-weight: 700; font-size: 25px; text-anchor: middle; fill: #97371D; }
+.kj-box, .kj-paper { position: relative; margin: 0 auto; width: min(84vw, 320px); }
+.kj-box { padding: var(--s5) var(--s4) var(--s4); text-align: center; background: var(--card); border: var(--bw) solid var(--frame); border-radius: var(--r-l); }
+.kj-x { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.kj-tube { position: relative; display: block; width: 150px; margin: var(--s5) auto var(--s3); padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.kj-tube svg { position: relative; display: block; }
+.kj-stick {
+  position: absolute; left: 50%; top: 14px; width: 16px; height: 96px; margin-left: -8px;
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 10px;
+  background: linear-gradient(90deg, #E8CDA6, #FBEBD2 45%, #E2C296);
+  border: 1px solid var(--wood-l); border-radius: 3px 3px 0 0;
+  clip-path: inset(0 -4px 78px -4px); opacity: 0;
+}
+.kj-stick b { writing-mode: vertical-rl; font-family: var(--dis); font-size: 13px; line-height: 1; color: #97371D; }
+.kj-hint { min-height: 52px; margin: 0 0 var(--s3); font-family: var(--dis); font-size: var(--f-m); line-height: 1.7; }
+.kj-hint span { font-family: var(--sans); font-size: var(--f-xs); color: var(--mut); }
+html:not([data-fx="off"]) .kj-tube:not(.go) svg { animation: tube-idle 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+.kj-tube.go svg { animation: tube-shake .28s linear 4; transform-origin: 50% 80%; }
+.kj-tube.go .kj-stick { animation: stick-out .5s var(--e-spring) 1.12s both; }
+[data-fx="a"] .kj-tube.go .kj-stick { animation-delay: .5s; }
+[data-fx="a"] .kj-tube.go svg { animation-iteration-count: 2; }
+@keyframes tube-idle { 0%, 82%, 100% { transform: none } 86% { transform: rotate(-4deg) } 91% { transform: rotate(4deg) } 95% { transform: rotate(-2deg) } }
+@keyframes tube-shake { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-13deg) translateY(-6px) } 75% { transform: rotate(13deg) translateY(-3px) } }
+@keyframes stick-out { from { transform: translateY(24px); opacity: 1; clip-path: inset(0 -4px 90px -4px) } to { transform: translateY(-62px); opacity: 1; clip-path: inset(0 -4px 16px -4px) } }
+.kj-paper {
+  padding: var(--s4) var(--s4) var(--s4);
+  background: linear-gradient(180deg, rgba(120, 86, 60, .07), transparent 8% 92%, rgba(120, 86, 60, .07)), var(--washi);
+  color: var(--washi-ink);
+  border: 1px solid var(--washi-line);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55);
+  --ink: #2A2424; --mut: #6E5F5A; --rule: #E2D2BF; --indigo: #1E5245; --indigo-ink: #F5F9F1; --card: #FFFDFB; --accent: #B4472A; --accent-ink: #97371D; --frame: #5A4A47;
+}
+.kj-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding: 0 0 var(--s2); border-bottom: 2px solid #B4472A; font-size: var(--f-xs); }
+.kj-head > :last-child { padding-bottom: 6px; text-align: right; font-family: var(--num); color: var(--mut); }
+.kj-head > :first-child { padding-bottom: 6px; font-family: var(--dis); font-size: var(--f-s); }
+.kj-head b { font-family: var(--brush); font-weight: 400; font-size: 46px; line-height: 1.15; color: #A23D21; }
+.kj-poem { display: flex; justify-content: center; gap: var(--s4); margin: var(--s3) 0; font-family: var(--dis); font-size: var(--f-l); font-weight: 700; letter-spacing: .1em; }
+.kj-list { display: grid; grid-template-columns: auto 1fr; gap: var(--s1) var(--s3); margin: 0 0 var(--s3); padding: var(--s2) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: var(--f-s); line-height: 1.6; }
+.kj-list dt { font-family: var(--dis); font-weight: 700; color: var(--accent-ink); }
+.kj-list dd { margin: 0; }
+.kj-task { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s2) var(--s3); border-radius: var(--r-s); background: rgba(180, 71, 42, .07); font-size: var(--f-s); line-height: 1.6; }
+.kj-task b { display: block; font-family: var(--dis); color: var(--accent-ink); }
+.kj-task input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #B4472A; }
+.kj-acts { display: flex; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
+html:not([data-fx="off"]) .kj-task.ok { animation: thump .34s ease-out; }
+html:not([data-fx="off"]) .kj-paper.fresh { animation: slip-open .5s var(--e-out) both; }
+@keyframes slip-open { from { clip-path: inset(0 0 88% 0); transform: translateY(40%) } to { clip-path: inset(0 0 -10% 0); transform: none } }
+.kj-paper.tie { animation: slip-tie .52s cubic-bezier(.5, 0, .8, .4) both; }
+@keyframes slip-tie { 40% { transform: scaleX(.16) } 100% { transform: translateY(-46vh) scale(.1, .22) rotate(24deg); opacity: .2 } }

@@ -1,0 +1,234 @@
+/* ============================================================
+   動態效果（v1.5.0）
+   等級寫在 <html data-fx>：off 關閉｜a 低調｜b 適中｜c 華麗（js/lib/fx.js 決定）
+   所有時間和曲線集中在這裡；只動 transform、opacity，不讓版面重排。
+   ============================================================ */
+:root {
+  --m-1: 130ms;      /* 按下去的回饋 */
+  --m-2: 240ms;      /* 小移動 */
+  --m-3: 420ms;      /* 卡片、換頁 */
+  --m-4: 720ms;      /* 墨線、畫線 */
+  --e-out: cubic-bezier(.2, .75, .25, 1);
+  --e-spring: cubic-bezier(.3, 1.5, .5, 1);
+  --glow: rgba(255, 196, 110, .55);
+}
+
+/* 卡片從右邊滑進來時不能把頁面撐寬（手機會整頁縮小） */
+#outlet { overflow-x: clip; }
+
+/* 行程還沒畫好之前先留一張乾淨的紙，畫好再一次出現，才不會看到版面一段一段往下跳；
+   超過 1 秒才顯示「載入中」（data-ready 由 js/app.js 在第一頁畫好時加上） */
+html:not([data-ready]) :is(#hero, .topbar, #outlet) { visibility: hidden; animation: boot-show 1ms linear 1s forwards; }
+@keyframes boot-show { to { visibility: visible } }
+/* 載入中：花磚一瓣一瓣開 */
+.boot svg { display: block; width: 44px; height: 44px; margin: 0 auto 12px; fill: var(--indigo); }
+@media (prefers-reduced-motion: no-preference) {
+  .boot path { animation: boot-petal 1.5s ease-in-out infinite both; }
+  .boot path:nth-child(2) { animation-delay: .15s; }
+  .boot path:nth-child(3) { animation-delay: .3s; }
+  .boot path:nth-child(4) { animation-delay: .45s; }
+  .boot path:nth-child(5) { animation-delay: .6s; }
+}
+@keyframes boot-petal { 0%, 100% { opacity: .25 } 40%, 60% { opacity: 1 } }
+
+/* 換日、滑動 */
+.day-page, #hero, #routeline { touch-action: pan-y pinch-zoom; }
+html.turning, html.turning * { user-select: none; -webkit-user-select: none; }
+#hero .pano { cursor: grab; }
+html.turning #hero .pano { cursor: grabbing; }
+
+/* ---------- 按下去的回饋（低調以上） ---------- */
+html:not([data-fx="off"]) :is(.btn, .chip, .tabbar a, .tool-tile, .pk-reminder, .ext-btn, .day-money, .plan-tag, .ht-pill, .mapmini, .rate-btn, .back, .alt-chip, .stamp-slot, .kuji-go) {
+  transition: transform var(--m-1) var(--e-out);
+}
+html:not([data-fx="off"]) :is(.btn, .chip, .tabbar a, .mapmini, .rate-btn, .back, .alt-chip, .plan-tag, .ht-pill):active { transform: scale(.94); }
+html:not([data-fx="off"]) :is(.tool-tile, .pk-reminder, .ext-btn, .day-money):active { transform: scale(.975); }
+html:not([data-fx="off"]) .today-tips li .text:active { opacity: .6; }
+
+/* ---------- 路線點：目前這天是一朵會滾的花磚（適中以上） ---------- */
+.rl-mark { display: none; }
+:is([data-fx="b"], [data-fx="c"]) .rl-mark {
+  display: block;
+  position: absolute; left: 0; top: 8px;
+  width: 24px; height: 24px;
+  pointer-events: none;
+  will-change: transform;
+}
+.rl-mark svg { display: block; }
+.rm-disc { fill: var(--accent); stroke: var(--frame); stroke-width: 2; }
+.rm-tile > path { fill: var(--accent-on); }
+.rm-tile > .rm-core { fill: var(--accent); }
+:is([data-fx="b"], [data-fx="c"]) .routeline a[aria-current="page"] .dot {
+  width: 20px; height: 20px; margin: 2px 0 var(--s1);
+  background: var(--card); border: 3px solid var(--accent);
+}
+
+/* ---------- 換一天：竹捲軸攤開新的一天（低調是一張紙推進來） ---------- */
+.emaki { position: fixed; z-index: 20; overflow: hidden; visibility: hidden; pointer-events: none; contain: strict; }
+.emaki.show { visibility: visible; }
+.em-shade { position: absolute; inset: 0; background: #14241C; opacity: 0; will-change: opacity; }
+.em-outer { position: absolute; inset: 0; overflow: hidden; background: var(--bg); will-change: transform; }
+.em-inner {
+  position: absolute; inset: 0;
+  background:
+    var(--tile-pat) 0 0 / 72px 72px;
+  will-change: transform;
+}
+.em-rod { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; will-change: transform; }
+.em-rod i {
+  position: absolute; inset: 0 0 18px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 88px, rgba(30, 60, 40, .55) 88px 90px, rgba(255, 255, 255, .45) 90px 92px),
+    linear-gradient(90deg, #4E7345 0, #86AE6C 16%, #C6DDA0 40%, #A9C983 60%, #6D9757 88%, #42653B 100%);
+}
+/* 軸木露在下面的一小截 */
+.em-rod i::after {
+  content: ""; position: absolute; left: 5px; right: 5px; bottom: -18px; height: 18px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #42653B, #A9C983 45%, #4E7345);
+}
+.em-rod::before, .em-rod::after { content: ""; position: absolute; top: 0; bottom: 0; width: 26px; }
+.em-rod::before { right: 100%; background: linear-gradient(270deg, rgba(24, 48, 34, .30), transparent); }
+.em-rod::after { left: 100%; background: linear-gradient(90deg, rgba(24, 48, 34, .24), transparent); }
+.emaki.slide .em-rod i { display: none; }
+.emaki.slide.next .em-rod::after, .emaki.slide.prev .em-rod::before { display: none; }
+.emaki.slide.next .em-rod::before { right: 11px; }
+.emaki.slide.prev .em-rod::after { left: 11px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .em-rod i { filter: brightness(.62) saturate(.9); }
+}
+:root[data-theme="dark"] .em-rod i { filter: brightness(.62) saturate(.9); }
+/* 第一天之前、最後一天之後：只拉得出一點點 */
+.em-end { height: 100%; background: var(--dayhead-to); display: flex; }
+.emaki.next .em-end { justify-content: flex-end; }
+.em-end span { display: flex; flex-direction: column; gap: 6px; padding: 40px 26px; font-family: var(--dis); font-size: var(--f-m); line-height: 1.2; color: var(--accent-ink); }
+.em-end b { font-weight: 700; color: inherit; }
+
+/* ---------- 卡片滑入、標題畫線 ---------- */
+html:not([data-fx="off"]) .timeline > * { --d: calc(var(--i, 0) * 70ms); }
+html:not([data-fx="off"]) .timeline :is(.card, .tl-body, .tl-time, .tz, .seg-rule) {
+  transition: transform var(--m-3) var(--e-out) var(--d, 0ms), opacity var(--m-2) ease-out var(--d, 0ms);
+}
+.rv :is(.card, .tl-body, .tl-time, .tz, .seg-rule) { opacity: 0; }
+[data-fx="a"] .rv .card { transform: translate3d(0, 8px, 0); }
+[data-fx="b"] .rv .card { transform: translate3d(26px, 0, 0); }
+[data-fx="c"] .rv .card { transform: translate3d(44px, 10px, 0) rotate(1.2deg); }
+:is([data-fx="b"], [data-fx="c"]) .rv :is(.tl-body, .seg-rule) { transform: translate3d(16px, 0, 0); }
+.rv-now :is(.card, .tl-body, .tl-time, .tz, .seg-rule) { transition: none !important; }
+:is([data-fx="b"], [data-fx="c"]) .timeline .title mark {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: background-size var(--m-4) var(--e-out) calc(var(--d, 0ms) + 200ms);
+}
+:is([data-fx="b"], [data-fx="c"]) .timeline .rv .title mark { background-size: 0% 100%; }
+.timeline .rv-now .title mark { transition: none !important; }
+
+/* ---------- 墨線沿著路線前進 ---------- */
+.tl-rail i { z-index: 2; }
+.tl-ink {
+  position: absolute; left: 51px; z-index: 1;
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 45%, transparent), var(--accent));
+  transform-origin: 50% 0;
+  transition: transform var(--m-4) var(--e-out);
+  pointer-events: none;
+}
+[data-fx="a"] .tl-ink { transition-duration: var(--m-3); opacity: .8; }
+.tl-ink.still, .tl-trav.still { transition: none; }
+html:not([data-fx="off"]) .tl-row.move .tl-rail i { transition: border-color var(--m-2) linear, background-color var(--m-2) linear; }
+html:not([data-fx="off"]) .tl-row.move.passed .tl-rail i { border-color: var(--accent); background: var(--accent); }
+
+/* 小旅人：一站一站往前，圖示跟著交通方式換。做成地圖針，針尖指著路線點，才不會蓋到左邊的時間 */
+.tl-trav {
+  position: absolute; left: 40px; top: 0; z-index: 3;
+  width: 26px; height: 26px;
+  transition: transform .62s cubic-bezier(.4, .1, .2, 1);
+  pointer-events: none;
+}
+.tl-trav b {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50% 50% 50% 3px;
+  background: var(--accent); color: var(--accent-on);
+  transform: rotate(-45deg);
+  box-shadow: 0 0 0 2px var(--bg), -3px 3px 8px -1px rgba(30, 60, 44, .45);
+  animation: trav-hop .62s var(--e-out);
+}
+.tl-trav b svg { transform: rotate(45deg); }
+@keyframes trav-hop { 0% { translate: 0 0; scale: .8 } 45% { translate: 0 -8px; scale: 1.08 } 100% { translate: 0 0; scale: 1 } }
+
+/* ---------- 竹葉、雨 ---------- */
+.fx-scene { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 26; pointer-events: none; }
+.rest-petal {
+  position: absolute; top: -7px; left: 0; z-index: 1;
+  width: 16px; height: 12px;
+  pointer-events: none;
+  transform-origin: 50% 80%;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -17 14 34'%3E%3Cpath d='M0 16C-7 6-6-6 0-16C6-6 7 6 0 16z' fill='%238DBB7A' stroke='%234F7A48' stroke-width='.8'/%3E%3Cpath d='M0 14V-12' stroke='%234F7A48' stroke-width='.6'/%3E%3C/svg%3E");
+  animation: petal-rest .5s var(--e-out) both, petal-go 1.5s ease-in var(--w) forwards;
+}
+.card, .day-header { position: relative; }
+@keyframes petal-rest { from { transform: translateY(-9px) rotate(calc(var(--r) - 40deg)) scale(var(--s)) } to { transform: rotate(var(--r)) scale(var(--s), calc(var(--s) * .7)) } }
+@keyframes petal-go { to { transform: translate(-46px, 60px) rotate(calc(var(--r) - 160deg)) scale(var(--s)); opacity: 0 } }
+
+/* ---------- 換頁（View Transitions） ---------- */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; animation-timing-function: var(--e-out); }
+.topbar { view-transition-name: topbar; }
+::view-transition-group(topbar) { z-index: 3; }
+::view-transition-old(topbar), ::view-transition-new(topbar) { height: 100%; width: 100%; object-fit: none; object-position: 0 100%; overflow: clip; }
+:is([data-fx="b"], [data-fx="c"])::view-transition-group(*) { animation-duration: 320ms; }
+:is([data-fx="b"], [data-fx="c"])[data-turn="go"]::view-transition-old(root) { animation: vt-out-l 200ms ease-in both; }
+:is([data-fx="b"], [data-fx="c"])[data-turn="go"]::view-transition-new(root) { animation: vt-in-r 320ms var(--e-out) both; }
+:is([data-fx="b"], [data-fx="c"])[data-turn="back"]::view-transition-old(root) { animation: vt-out-r 200ms ease-in both; }
+:is([data-fx="b"], [data-fx="c"])[data-turn="back"]::view-transition-new(root) { animation: vt-in-l 320ms var(--e-out) both; }
+[data-turn="ink"]::view-transition-old(root) { animation: vt-hold 460ms linear both; }
+[data-turn="ink"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(spot-title), ::view-transition-new(spot-title) { width: auto; height: 100%; overflow: clip; }
+@keyframes vt-out-l { to { transform: translateX(-24px); opacity: 0 } }
+@keyframes vt-in-r { from { transform: translateX(34px); opacity: 0 } }
+@keyframes vt-out-r { to { transform: translateX(34px); opacity: 0 } }
+@keyframes vt-in-l { from { transform: translateX(-24px); opacity: 0 } }
+@keyframes vt-hold { from { opacity: 1 } to { opacity: .55 } }
+
+/* ---------- 短暫提示：從下面浮上來 ---------- */
+html:not([data-fx="off"]) .jrn-toast { animation: toast-in var(--m-2) var(--e-out); }
+@keyframes toast-in { from { translate: 0 12px; opacity: 0 } }
+
+/* ---------- 小工具格子依序浮現（適中以上） ---------- */
+:is([data-fx="b"], [data-fx="c"]) .tool-menu > .tool-tile { animation: tile-in var(--m-3) var(--e-out) both; animation-delay: calc(var(--k, 0) * 24ms); }
+@keyframes tile-in { from { transform: translateY(12px) scale(.96); opacity: 0 } }
+
+/* ---------- 開場（華麗版） ---------- */
+.opening { position: fixed; inset: 0; z-index: 90; overflow: hidden; }
+.op-h { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: var(--bg); will-change: transform; }
+.op-h.l { left: 0; } .op-h.r { right: 0; }
+.op-in {
+  position: absolute; top: 0; bottom: 0; width: 100vw; display: flex; align-items: center; justify-content: center; will-change: transform;
+  background:
+    var(--tile-pat) 0 0 / 72px 72px;
+}
+.op-h.l .op-in { left: 0; } .op-h.r .op-in { right: 0; }
+.op-t { position: relative; display: flex; flex-direction: column; align-items: center; font-family: 'WenKaiTC', 'WenKaiTC', serif; font-size: min(104px, 15.5vh); line-height: 1.04; color: var(--ink); }
+.op-t i { display: block; font-style: normal; opacity: 0; }
+.op-s { position: absolute; left: 100%; bottom: -6px; margin-left: 6px; display: flex; flex-direction: column; padding: 5px 7px; border-radius: 5px; background: var(--accent); color: var(--accent-on); font-family: var(--dis); font-size: 22px; font-weight: 700; line-height: 1.12; opacity: 0; transform: rotate(-6deg); }
+.op-s i { opacity: 1; }
+.opening .em-rod { left: 50%; margin-left: -11px; }
+.opening .em-rod i { bottom: 0; }
+.opening .em-rod i::after { display: none; }
+.opening:not(.open) .em-rod { opacity: 0; }
+
+/* ---------- 旅行當天：正在進行的卡捲出畫面時的「回到現在」（js/views/itinerary.js） ---------- */
+.to-now {
+  position: fixed; z-index: 19; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 16px;
+  border: 1.5px solid var(--frame); border-radius: 999px;
+  background: var(--card); color: var(--accent-ink);
+  box-shadow: 0 6px 18px -8px rgba(20, 40, 30, .5);
+  font-family: var(--dis); font-size: var(--f-s); font-weight: 700; white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 12px);
+}
+.to-now.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+html:not([data-fx="off"]) .to-now { transition: opacity var(--m-2) ease-out, transform var(--m-2) var(--e-out), visibility 0s linear var(--m-2); }
+html:not([data-fx="off"]) .to-now.show { transition-delay: 0s; }
+html:not([data-fx="off"]) .to-now.show:active { transform: translate(-50%, 0) scale(.94); }
+body:has(.updatebar) .to-now { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }

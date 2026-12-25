@@ -1,0 +1,173 @@
+{
+ "categories": [
+  {
+   "key": "drive",
+   "label": "開車"
+  },
+  {
+   "key": "mountain",
+   "label": "山上"
+  },
+  {
+   "key": "money",
+   "label": "錢"
+  },
+  {
+   "key": "food",
+   "label": "吃和公休"
+  },
+  {
+   "key": "stay",
+   "label": "住宿"
+  }
+ ],
+ "tips": [
+  {
+   "id": "tp-toilet",
+   "category": "drive",
+   "severity": "critical",
+   "days": [
+    1,
+    2,
+    3
+   ],
+   "title": "每次停車大家都上廁所，想上就早說",
+   "body": "沿路每一段可以停哪裡，都寫在上面的「休息站」分頁。\n- 國道：下一個服務區通常 20–50 分鐘\n- 忍不住：下最近的交流道，找加油站或便利商店\n- **路肩不能停車**"
+  },
+  {
+   "id": "tp-tunnel",
+   "category": "drive",
+   "severity": "critical",
+   "days": [
+    3
+   ],
+   "title": "進雪山隧道前，一定在石碇服務區上廁所",
+   "body": "雪山隧道將近 13 公里，裡面不能停車。星期五下午往宜蘭容易塞，塞在隧道裡會更久。\n出發前看一下「高速公路 1968」。",
+   "sources": [
+    "https://1968services.tw/"
+   ]
+  },
+  {
+   "id": "tp-fog",
+   "category": "mountain",
+   "severity": "critical",
+   "days": [
+    2
+   ],
+   "rainDays": [],
+   "title": "杉林溪 16:15 前一定下山",
+   "body": "山路沒有路燈，下午又常起霧。\n- 霧很濃：開霧燈和近光燈，不要開遠光燈\n- 下坡用低速檔，不要一直踩煞車\n- 出發時已經在下大雨，就改雨天版不上杉林溪"
+  },
+  {
+   "id": "tp-walk",
+   "category": "mountain",
+   "severity": "important",
+   "days": [
+    2
+   ],
+   "rainDays": [],
+   "title": "杉林溪的遊園車停駛，全部用走的",
+   "body": "走到銀杏湖看花就很夠了，青龍瀑布單程還要約 1.6 公里，看爸媽的體力決定。"
+  },
+  {
+   "id": "tp-cold",
+   "category": "mountain",
+   "severity": "important",
+   "days": [
+    2,
+    3
+   ],
+   "title": "山上比台南冷很多",
+   "body": "台南穿薄長袖就夠，溪頭和杉林溪要厚外套、帽子。外套放後座，不要塞在行李箱裡。"
+  },
+  {
+   "id": "tp-carsick",
+   "category": "mountain",
+   "severity": "important",
+   "days": [
+    2
+   ],
+   "title": "會暈車的先吃藥、坐前面",
+   "body": "紫南宮到杉林溪一個多小時，後半段都是彎路。出發前半小時吃藥，不要滑手機。"
+  },
+  {
+   "id": "tp-cash",
+   "category": "money",
+   "severity": "important",
+   "days": [
+    1,
+    2,
+    3
+   ],
+   "title": "現金多帶一點",
+   "body": "**杉林溪收費站只收現金**。小吃、廟旁邊、停車場也多半收現金，建議身上放 NT$8,000–10,000。"
+  },
+  {
+   "id": "tp-etc",
+   "category": "money",
+   "severity": "info",
+   "days": [
+    1
+   ],
+   "title": "國道通行費約 NT$700",
+   "body": "eTag 自動扣款。小型車每天前 20 公里免費，之後約 NT$1.2／公里，超過 200 公里的部分約 NT$0.9／公里。出發前確認 eTag 餘額夠。",
+   "sources": [
+    "https://news.pts.org.tw/article/251756"
+   ]
+  },
+  {
+   "id": "tp-idcard",
+   "category": "money",
+   "severity": "important",
+   "days": [
+    2,
+    3
+   ],
+   "title": "身分證正本每個人都帶",
+   "body": "紫南宮求發財金、65 歲以上買優待票都要看身分證。"
+  },
+  {
+   "id": "tp-parking",
+   "category": "drive",
+   "severity": "important",
+   "days": [
+    1
+   ],
+   "title": "赤崁樓旁的停車場，先看價目表再開進去",
+   "body": "那附近的私人停車場上過新聞，一天收到一千多元。用走的去，或停公有停車場。"
+  },
+  {
+   "id": "tp-closed",
+   "category": "food",
+   "severity": "important",
+   "days": [
+    1,
+    2
+   ],
+   "title": "這幾家那天沒開，不要白跑",
+   "body": "- 1/27（三）：奇美博物館、葉家小卷米粉公休\n- 1/28（四）：富盛號碗粿、阿松割包公休\n- 金得春捲 2026/11/30 起已經永久歇業"
+  },
+  {
+   "id": "tp-4d",
+   "category": "stay",
+   "severity": "important",
+   "days": [
+    1
+   ],
+   "title": "台南民宿沒有停車場",
+   "body": "4 Design Inn 有電梯但沒有停車位。先讓家人和行李下車，再去找停車格。電話 10:00–20:00 才有人接。"
+  },
+  {
+   "id": "tp-rain",
+   "category": "drive",
+   "severity": "info",
+   "days": [
+    1,
+    2,
+    3
+   ],
+   "title": "下雨怎麼辦",
+   "body": "每一天都有雨天版。出發前 15 天起，行程頁會自己顯示天氣，降雨機率高會出現「切到雨天版」的按鈕。"
+  }
+ ]
+}

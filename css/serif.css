@@ -1,0 +1,90 @@
+/* ============================================================
+   宋體標題＋紙短冊分隔（點子 3，v1.4.0）
+   只改外觀：Noto Serif TC（600、700，fonts/ 子集，只含用到的字）只給
+   ①每天大卡片標題 ②頂部「台灣三日」③時段短冊（早・午・下午・晚）；其餘維持原字型。
+   ============================================================ */
+@font-face { font-family: 'NotoSerifTCLocal'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/noto-serif-tc-600.woff2') format('woff2'); }
+@font-face { font-family: 'NotoSerifTCLocal'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/noto-serif-tc-700.woff2') format('woff2'); }
+
+:root {
+  --serif: "NotoSerifTCLocal", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --tz-bg: #1E5245;          /* 短冊底 */
+  --tz-line: #1E5245;        /* 短冊框 */
+  --tz-ink: #FBF4DC;         /* 短冊字 */
+  --sumi: rgba(30, 82, 69, .30);   /* 墨線 #3A2E2A 透明度 .25 */
+  --seg-desc: #54665C;       /* 規格是 #8C7B75，但在山霧綠上對比只有 3.8，比照 --mut 加深到 5.2 */
+  --shu-short: #E0A32E;      /* 標題下的朱色短線 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tz-bg: #24483C; --tz-line: #3B6555; --tz-ink: #F4E3AE;
+    --sumi: rgba(234, 241, 231, .25); --seg-desc: var(--mut); --shu-short: #D9A53C;
+  }
+}
+:root[data-theme="dark"] {
+  --tz-bg: #24483C; --tz-line: #3B6555; --tz-ink: #F4E3AE;
+  --sumi: rgba(234, 241, 231, .25); --seg-desc: var(--mut); --shu-short: #D9A53C;
+}
+
+/* ---- 標題：宋體、字距 .04em、行高 1.35，字級不變 ---- */
+.hero .hero-title,
+.day-header h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.35;
+}
+/* 每天大卡片標題下的朱色短線 40×2 */
+.day-header h1::after {
+  content: "";
+  display: block;
+  width: 40px; height: 2px;
+  margin: 6px 0 2px;
+  background: var(--shu-short);
+}
+
+/* ---- 時段分隔：左邊直式短冊＋右邊墨線（尾端淡出），說明小字在墨線上方靠右 ---- */
+.segdiv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0 12px;
+  padding-left: 8px;          /* 短冊置中在 44px 時間欄裡，不跟時間重疊 */
+}
+.segdiv::before, .segdiv::after { display: none; }
+.segdiv .tz {
+  flex: 0 0 28px;
+  width: 28px;
+  box-sizing: border-box;
+  padding: 6px 0;
+  background: var(--tz-bg);
+  border: 1px solid var(--tz-line);
+  border-radius: 2px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: .08em;
+  color: var(--tz-ink);
+  text-align: center;
+}
+.segdiv .seg-rule {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sumi) 0%, var(--sumi) 70%, transparent 100%);
+}
+.segdiv .seg-desc {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--seg-desc);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}

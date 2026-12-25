@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>台灣三日 2027</title>
+  <meta name="description" content="台灣三日（台南・溪頭・宜蘭）自駕行程隨身 App" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F0F5EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121C18" media="(prefers-color-scheme: dark)" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- 行程資料跟程式同時開始下載，js/app.js 的 loadAllData 會接手（放在樣式前面，才不用等樣式載完） -->
+  <script>
+    window.__early = {};
+    ['spots', 'days', 'days_rain', 'tips', 'packing', 'guides', 'rest'].forEach(function (k) {
+      (window.__early[k] = fetch('./data/' + k + '.json', { cache: 'no-cache' })).catch(function () {});
+    });
+  </script>
+
+  <link rel="stylesheet" href="./css/fonts.css" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/notebook.css" />
+  <link rel="stylesheet" href="./css/kinds.css" />
+  <link rel="stylesheet" href="./css/serif.css" />
+  <link rel="stylesheet" href="./css/pano.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+  <link rel="stylesheet" href="./css/toys.css" />
+  <link rel="stylesheet" href="./css/play.css" />
+  <link rel="stylesheet" href="./css/rest.css" />
+
+  <!-- 開 App 就要用的模組一次一起抓，不用一層一層等（app.js 的 import 有增減時一起改） -->
+  <link rel="modulepreload" href="./js/app.js" />
+  <link rel="modulepreload" href="./js/lib/store.js" />
+  <link rel="modulepreload" href="./js/router.js" />
+  <link rel="modulepreload" href="./js/views/itinerary.js" />
+  <link rel="modulepreload" href="./js/lib/md.js" />
+  <link rel="modulepreload" href="./js/lib/fmt.js" />
+  <link rel="modulepreload" href="./js/lib/maps.js" />
+  <link rel="modulepreload" href="./js/lib/nowitem.js" />
+  <link rel="modulepreload" href="./js/lib/db.js" />
+  <link rel="modulepreload" href="./js/lib/ledger_sheet.js" />
+  <link rel="modulepreload" href="./js/lib/ledger_io.js" />
+  <link rel="modulepreload" href="./js/lib/plan.js" />
+  <link rel="modulepreload" href="./js/lib/budget.js" />
+  <link rel="modulepreload" href="./js/lib/icons.js" />
+  <link rel="modulepreload" href="./js/lib/nobreak.js" />
+  <link rel="modulepreload" href="./js/lib/art.js" />
+  <link rel="modulepreload" href="./js/lib/stamps.js" />
+  <link rel="modulepreload" href="./js/lib/fx.js" />
+  <link rel="modulepreload" href="./js/lib/scene.js" />
+  <link rel="modulepreload" href="./js/lib/shake.js" />
+  <link rel="modulepreload" href="./js/lib/ui.js" />
+  <link rel="modulepreload" href="./js/lib/omikuji.js" />
+  <link rel="modulepreload" href="./js/views/packing.js" />
+  <link rel="modulepreload" href="./js/lib/emaki.js" />
+  <link rel="modulepreload" href="./js/lib/panorama.js" />
+  <link rel="modulepreload" href="./js/lib/turn.js" />
+  <link rel="modulepreload" href="./js/lib/weather.js" />
+  <link rel="modulepreload" href="./js/lib/theme.js" />
+  <link rel="modulepreload" href="./js/lib/reveal.js" />
+  <link rel="modulepreload" href="./js/lib/sky.js" />
+  <link rel="modulepreload" href="./js/lib/opening.js" />
+  <link rel="modulepreload" href="./js/lib/toys.js" />
+</head>
+<body>
+  <div class="page">
+    <!-- 頁首（原本的 hero）：花磚印＋台灣三日＋圓戳；預計總花費由 js/lib/budget.js 填；只在行程頁顯示（router 決定） -->
+    <section class="hero" id="hero" hidden>
+      <div class="hero-brand">
+        <svg class="tile-mark" viewBox="0 0 52 52" aria-hidden="true">
+          <rect x="3" y="3" width="46" height="46" rx="5" class="tm-ring"></rect>
+          <path class="tm-corner" d="M6 6h9a9 9 0 0 1-9 9zM46 6h-9a9 9 0 0 0 9 9zM6 46h9a9 9 0 0 0-9-9zM46 46h-9a9 9 0 0 1 9-9z"></path>
+          <path class="tm-astro" d="M26 6A20 20 0 0 1 6 26A20 20 0 0 1 26 46A20 20 0 0 1 46 26A20 20 0 0 1 26 6z"></path>
+          <g transform="translate(26 26)" class="tm-petal">
+            <path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z"></path>
+            <path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(90)"></path>
+            <path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(180)"></path>
+            <path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(270)"></path>
+            <circle r="2.8" class="tm-core"></circle>
+          </g>
+        </svg>
+        <div class="hero-text">
+          <div class="hero-title">台灣三日</div>
+          <div class="hero-sub">二〇二七 · 冬日 · 1/27–1/29</div>
+          <div class="hero-en">TAINAN · XITOU · YILAN</div>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>冬日</span><span>台灣</span></div>
+      <div class="hero-total" id="heroTotal" hidden></div>
+    </section>
+
+    <!-- 時間條＋膠囊分頁＋路線點選天：捲動時黏在畫面上緣 -->
+    <header class="topbar">
+      <div class="nowbar">
+        <span class="now" id="nowtime">—</span>
+        <span class="tripstate" id="tripstate"></span>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="分頁"></nav>
+      <nav class="routeline" id="routeline" aria-label="日期切換" hidden></nav>
+    </header>
+
+    <main id="outlet"><div class="empty boot"><svg viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(0)"/><path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(90)"/><path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(180)"/><path d="M0 0C-6 -3.4 -5 -9 0 -11.5C5 -9 6 -3.4 0 0z" transform="rotate(270)"/></svg>載入中…</div></main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
