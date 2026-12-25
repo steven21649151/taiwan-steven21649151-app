@@ -12,7 +12,7 @@ const TOYS = {
   car:      { say: { 1: ['中午車來了！', '往安平出發'], 2: ['上山囉，慢慢開', '會暈車的坐前面'], 3: ['回宜蘭老家！', '過雪隧前先上廁所'] } },
   lantern:  { say: ['亮', '點亮了'], act: (el) => el.classList.toggle('lit') },
   fort:     { say: ['我看得到海喔', '紅磚牆最好拍'], over: () => stars(70, 120) },
-  chihkan:  { say: ['早上人比較少', '這裡以前叫普羅民遮城'], over: () => stars(110, 90) },
+  confucius: { say: ['孔廟到了', '抬頭看大匾額'], over: () => stars(110, 90) },
   fall:     { say: ['嘩啦啦…', '山上涼，外套穿好'], over: () => svg(60, 120, [10, 24, 38, 50].map((x, i) => `<circle class="tf-drop" style="--d:${i * 80}ms;--x:${(i - 1.5) * 12}px" cx="${x}" cy="100" r="${2 + i % 2}"/>`).join('')) },
   tunnel:   { say: ['樹好高喔', '走一走，活動一下'], over: () => svg(120, 80, [20, 40, 60, 80, 100].map((x, i) => `<path class="tf-leaf" style="--d:${i * 130}ms;--x:${-10 - i * 4}px" d="M${x} ${16 + i % 2 * 9}c5-1 9 1 12 5-5 1-9 0-12-5z"/>`).join('')) },
   bamboo:   { say: ['沙沙…', '沙沙沙…'], over: () => svg(44, 168, [4, 14, 24, 34, 10, 30].map((x, i) => `<path class="tf-leaf" style="--d:${i * 130}ms;--x:${-16 - i * 7}px" d="M${x} ${14 + i * 9}c5-1 9 1 12 5-5 1-9 0-12-5z"/>`).join('')) },

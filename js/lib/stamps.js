@@ -22,7 +22,7 @@ export const STAMPS = {
   'anping-street':  { seal: '老街', shape: 'h', note: HERE, brush: '安平老街' },
   'judicial-museum': { seal: '司法', shape: 'h', note: HERE, brush: '司法|博物館' },
   'literature-museum': { seal: '文學', shape: 'h', note: HERE, brush: '臺灣|文學館' },
-  'chihkan':        { seal: '赤崁', shape: 'h', note: HERE, brush: '赤崁樓' },
+  'sicao':          { seal: '四草', shape: 'o', note: HERE, brush: '四草|綠色隧道' },
   'duhsiaoyueh':    { seal: '擔仔', shape: 's', note: FOOD, brush: '度小月' },
   'yiweipin':       { seal: '碗粿', shape: 's', note: FOOD, brush: '一味品|碗粿' },
   'wonglaishan':    { seal: '鳳梨', shape: 'p', note: HERE, brush: '旺萊山' },

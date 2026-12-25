@@ -1,15 +1,15 @@
 {
  "_meta": {
-  "version": "2.0",
+  "version": "3.0",
   "updated": "2026-12-25",
-  "source": "10_詳細行程_v2.md",
+  "source": "10_詳細行程_v3.md",
   "cost": "新台幣，三個人合計",
   "restLeg": "對應 rest.json 的 legs[].id"
  },
  "budget": {
-  "totalTwd": 15300,
+  "totalTwd": 15800,
   "asOf": "2026-12-25",
-  "source": "10_詳細行程_v2.md「04 預算」",
+  "source": "10_詳細行程_v3.md「04 預算」",
   "note": "三個人合計，全部新台幣，從到台南開始算",
   "lines": [
    {
@@ -23,8 +23,8 @@
     "twd": 5100
    },
    {
-    "label": "門票（三人都算全票）",
-    "twd": 1850
+    "label": "門票、船票（三人都算全票）",
+    "twd": 2300
    },
    {
     "label": "油錢（約 560 公里）",
@@ -35,8 +35,8 @@
     "twd": 450
    },
    {
-    "label": "停車、計程車",
-    "twd": 800
+    "label": "停車、公車、計程車",
+    "twd": 850
    },
    {
     "label": "伴手禮、零食",
@@ -50,11 +50,11 @@
    "date": "2027-01-27",
    "weekday": "三",
    "kanji": "南",
-   "title": "早上走老城區，下午開車逛安平",
-   "summary": "8:00 到台南火車站。早上沒有車，走路逛國華街、赤崁樓、孔廟；中午車子來接，下午去安平。奇美博物館星期三公休。",
+   "title": "早上搭公車逛安平，下午坐竹筏",
+   "summary": "8:00 到台南火車站。早上搭公車去安平，中午車子來安平古堡接，下午開車去四草坐竹筏、逛孔廟。奇美博物館星期三公休。",
    "costEstimate": {
-    "min": 1700,
-    "max": 3200
+    "min": 2000,
+    "max": 3600
    },
    "tipIds": [],
    "items": [
@@ -80,7 +80,7 @@
       "detail": "從火車站走約 11 分",
       "minutes": 11
      },
-     "desc": "晚上就住這裡，先問能不能寄行李。不行的話放車站的置物櫃（出站左手邊全家旁邊，24 小時），中午車來了再繞過去拿。",
+     "desc": "晚上就住這裡，先問能不能寄行李。不行的話放車站的置物櫃（出站左手邊全家旁邊，24 小時），下午開車回市區時再拿。",
      "mapQuery": "台南市北區成功路96號",
      "booking": {
       "required": true,
@@ -89,24 +89,9 @@
      }
     },
     {
-     "id": "d1-03",
-     "time": "08:40",
-     "endTime": "08:55",
-     "segment": "morning",
-     "kind": "transit",
-     "title": "走路去國華街",
-     "transit": {
-      "mode": "walk",
-      "detail": "約 13 分。不想走就叫計程車",
-      "minutes": 13
-     },
-     "restLeg": "d1-a",
-     "mapQuery": "一味品碗粿 國華街三段177號"
-    },
-    {
      "id": "d1-04",
      "time": "08:55",
-     "endTime": "09:25",
+     "endTime": "09:30",
      "segment": "morning",
      "kind": "meal",
      "title": "早餐：一味品碗粿",
@@ -116,6 +101,11 @@
       "max": 280
      },
      "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 13 分。不想走就叫計程車",
+      "minutes": 13
+     },
      "alts": [
       "cicheng"
      ]
@@ -123,85 +113,31 @@
     {
      "id": "d1-05",
      "time": "09:35",
-     "endTime": "10:55",
+     "endTime": "10:05",
      "segment": "morning",
-     "kind": "sight",
-     "title": "赤崁樓、武廟、大天后宮",
-     "spotId": "chihkan",
+     "kind": "transit",
+     "title": "搭 102 公車去安平",
+     "transit": {
+      "mode": "bus",
+      "detail": "走約 4 分到**郭綜合醫院**站，搭 **102**（09:43 有一班，約 20 分鐘一班），在**安平古堡（安北路）**站下車。一個人 NT$18，刷悠遊卡最快",
+      "minutes": 22
+     },
+     "restLeg": "d1-a",
      "cost": {
-      "min": 105,
-      "max": 210
+      "min": 54,
+      "max": 54
      },
      "pay": "cash",
-     "transit": {
-      "mode": "walk",
-      "detail": "走路約 8 分（估計）",
-      "minutes": 8
-     },
+     "mapQuery": "郭綜合醫院 公車站 台南",
      "tips": [
-      "三個地方都在旁邊，用走的就到",
-      "武廟和大天后宮免費"
+      "看到 98 台灣好行也可以搭，一樣到安平"
      ]
     },
     {
      "id": "d1-06",
-     "time": "11:10",
-     "endTime": "11:55",
+     "time": "10:05",
+     "endTime": "11:10",
      "segment": "morning",
-     "kind": "sight",
-     "title": "孔廟、府中街",
-     "spotId": "confucius",
-     "cost": {
-      "min": 0,
-      "max": 210
-     },
-     "pay": "cash",
-     "transit": {
-      "mode": "walk",
-      "detail": "約 17 分。腳痠就叫計程車，幾分鐘就到",
-      "minutes": 17
-     },
-     "tips": [
-      "有力氣再去**司法博物館**，走過去約 4 分鐘，免費"
-     ]
-    },
-    {
-     "id": "d1-07",
-     "time": "12:00",
-     "endTime": "12:20",
-     "segment": "noon",
-     "kind": "transit",
-     "title": "車子來孔廟接，去安平",
-     "transit": {
-      "mode": "car",
-      "detail": "約 16 分。約在南門路孔廟門口上車，不用回火車站",
-      "minutes": 16
-     },
-     "restLeg": "d1-b",
-     "mapQuery": "文章牛肉湯 安平總店"
-    },
-    {
-     "id": "d1-08",
-     "time": "12:20",
-     "endTime": "13:15",
-     "segment": "noon",
-     "kind": "meal",
-     "title": "午餐：文章牛肉湯",
-     "spotId": "wenzhang",
-     "cost": {
-      "min": 700,
-      "max": 1000
-     },
-     "pay": "cash",
-     "alts": [
-      "zhoushi"
-     ]
-    },
-    {
-     "id": "d1-09",
-     "time": "13:25",
-     "endTime": "14:40",
-     "segment": "afternoon",
      "kind": "sight",
      "title": "安平樹屋・德記洋行",
      "spotId": "anping-treehouse",
@@ -210,17 +146,15 @@
       "max": 210
      },
      "pay": "cash",
-     "transit": {
-      "mode": "car",
-      "detail": "約 5 分，停好車之後古堡、老街都用走的",
-      "minutes": 5
-     }
+     "tips": [
+      "進去先上廁所"
+     ]
     },
     {
-     "id": "d1-10",
-     "time": "14:50",
-     "endTime": "15:40",
-     "segment": "afternoon",
+     "id": "d1-07",
+     "time": "11:20",
+     "endTime": "12:05",
+     "segment": "morning",
      "kind": "sight",
      "title": "安平古堡",
      "spotId": "anping-fort",
@@ -236,10 +170,10 @@
      }
     },
     {
-     "id": "d1-11",
-     "time": "15:45",
-     "endTime": "16:25",
-     "segment": "afternoon",
+     "id": "d1-08",
+     "time": "12:05",
+     "endTime": "12:25",
+     "segment": "noon",
      "kind": "shopping",
      "title": "安平老街",
      "spotId": "anping-street",
@@ -251,34 +185,131 @@
       "mode": "walk",
       "detail": "就在古堡旁邊",
       "minutes": 3
-     }
+     },
+     "tips": [
+      "先買蜜餞、蝦餅，午餐留到牛肉湯"
+     ]
+    },
+    {
+     "id": "d1-09",
+     "time": "12:25",
+     "endTime": "12:35",
+     "segment": "noon",
+     "kind": "free",
+     "title": "車子來安平古堡會合",
+     "desc": "約在古堡門口（國勝路 82 號）上車，不用回火車站。開到午餐的店約 4 分鐘。",
+     "mapQuery": "安平古堡"
+    },
+    {
+     "id": "d1-10",
+     "time": "12:35",
+     "endTime": "13:30",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：文章牛肉湯",
+     "spotId": "wenzhang",
+     "cost": {
+      "min": 700,
+      "max": 1000
+     },
+     "pay": "cash",
+     "alts": [
+      "zhoushi"
+     ]
+    },
+    {
+     "id": "d1-11",
+     "time": "13:30",
+     "endTime": "13:45",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "安平 → 四草",
+     "transit": {
+      "mode": "car",
+      "detail": "約 12 分，6.5 公里",
+      "minutes": 12
+     },
+     "restLeg": "d1-b",
+     "mapQuery": "四草綠色隧道（大眾廟）"
     },
     {
      "id": "d1-12",
-     "time": "16:30",
-     "endTime": "16:55",
+     "time": "13:45",
+     "endTime": "14:55",
      "segment": "afternoon",
-     "kind": "transit",
-     "title": "安平 → 4 Design Inn",
-     "transit": {
-      "mode": "car",
-      "detail": "約 15–20 分，下班時間會塞一點",
-      "minutes": 20
+     "kind": "sight",
+     "title": "四草綠色隧道坐竹筏",
+     "spotId": "sicao",
+     "cost": {
+      "min": 300,
+      "max": 600
      },
-     "restLeg": "d1-c",
-     "mapQuery": "台南市北區成功路96號"
+     "pay": "cash",
+     "cutoff": {
+      "time": "16:00",
+      "label": "後換不到票"
+     },
+     "tips": [
+      "平日固定班 **14:30**，人夠的話會提早開"
+     ]
     },
     {
      "id": "d1-13",
-     "time": "16:55",
+     "time": "14:55",
+     "endTime": "15:25",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "四草 → 孔廟",
+     "transit": {
+      "mode": "car",
+      "detail": "約 25 分，12 公里",
+      "minutes": 25
+     },
+     "restLeg": "d1-c",
+     "mapQuery": "臺南孔廟"
+    },
+    {
+     "id": "d1-17",
+     "time": "15:25",
+     "endTime": "16:15",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "孔廟、府中街",
+     "spotId": "confucius",
+     "cost": {
+      "min": 0,
+      "max": 210
+     },
+     "pay": "cash",
+     "tips": [
+      "還有力氣可以走去**司法博物館**，約 4 分鐘，免費，17:00 關"
+     ]
+    },
+    {
+     "id": "d1-18",
+     "time": "16:15",
+     "endTime": "16:35",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "孔廟 → 4 Design Inn",
+     "transit": {
+      "mode": "car",
+      "detail": "約 10–15 分（估計），下班時間會塞一點",
+      "minutes": 15
+     },
+     "restLeg": "d1-d",
+     "mapQuery": "台南市北區成功路96號"
+    },
+    {
+     "id": "d1-19",
+     "time": "16:35",
      "endTime": "17:45",
      "segment": "afternoon",
      "kind": "hotel",
      "title": "入住 4 Design Inn，休息一下",
      "spotId": "hotel-4design",
      "tips": [
-      "沒有停車場，先請人下車辦入住，再去找停車位",
-      "早上走了不少路，先躺一下"
+      "沒有停車場，先請人下車辦入住，再去找停車位"
      ],
      "booking": {
       "required": true,

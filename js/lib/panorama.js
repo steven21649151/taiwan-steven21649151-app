@@ -68,16 +68,16 @@ const cedar = (x, y, h, c = 'z-pine') => {
   return path(`M${r1(x)} ${r1(y)}V${r1(y - h * .2)}`, 'z-trunk') + d;
 };
 
-/* ---------- 第一天：台南，安平古堡、赤崁樓、老街的提燈 ---------- */
+/* ---------- 第一天：台南，安平古堡、孔廟大成殿、老街的提燈 ---------- */
 function scene1(x) {
   const fort = at(x + 206, G, `
     ${path('M-40 0V-20H40V0z', 'z-r')}${path('M-40 -13H40M-40 -6H40M-28 -20v7M-10 -20v7M8 -20v7M26 -20v7M-34 -13v7M-18 -13v7M0 -13v7M18 -13v7M34 -13v7', 'z-thin')}
     ${rect(-13, -62, 26, 42, 'z-w')}${path('M-5 -52h10M-5 -40h10M-5 -28h10', 'z-win')}
     ${path('M-17 -62h34l-4 -7h-26z', 'z-r')}${rect(-9, -82, 18, 13, 'z-w')}${path('M-12 -82L0 -98 12 -82z', 'z-r')}${path('M0 -98v-10', 'z-line')}`);
-  const tower = (cx) => `${rect(cx - 25, -44, 50, 22, 'z-w')}${pillars(cx - 25, -44, 50, 22, 5, 'z-pilr')}${roof(cx, -59, 40, 68, 15, 6, 'z-tr')}${tiles(cx, -59, 40, 68, 15, 6)}
-    ${rect(cx - 16, -69, 32, 10, 'z-w')}${pillars(cx - 16, -69, 32, 10, 4, 'z-pilr')}${roof(cx, -87, 22, 50, 18, 7, 'z-tr')}${tiles(cx, -87, 22, 50, 18, 5)}`;
-  const chihkan = at(x + 330, G, `${path('M-64 0V-22H64V0z', 'z-r')}${path('M-64 -15H64M-64 -8H64M-48 -22v7M-24 -22v7M0 -22v7M24 -22v7M48 -22v7M-36 -15v7M-12 -15v7M12 -15v7M36 -15v7', 'z-thin')}${tower(-31)}${tower(31)}`);
-  return [path(`M${x + 232} 118C${x + 250} 138 ${x + 270} 138 ${x + 290} 118`, 'z-line'), fort, chihkan, banyan(x + 258, G, .72), banyan(x + 406, G + 2, .95)].join('');
+  const tower = (cx) => `<g transform="translate(0 9) scale(1.42 1.18)">${rect(cx - 25, -44, 50, 22, 'z-w')}${pillars(cx - 25, -44, 50, 22, 5, 'z-pilr')}${roof(cx, -59, 40, 68, 15, 6, 'z-tr')}${tiles(cx, -59, 40, 68, 15, 6)}
+    ${rect(cx - 16, -69, 32, 10, 'z-w')}${pillars(cx - 16, -69, 32, 10, 4, 'z-pilr')}${roof(cx, -87, 22, 50, 18, 7, 'z-tr')}${tiles(cx, -87, 22, 50, 18, 5)}</g>`;
+  const confucius = at(x + 330, G, `${path('M-64 0V-22H64V0z', 'z-r')}${path('M-64 -15H64M-64 -8H64M-48 -22v7M-24 -22v7M0 -22v7M24 -22v7M48 -22v7M-36 -15v7M-12 -15v7M12 -15v7M36 -15v7', 'z-thin')}${tower(0)}`);
+  return [path(`M${x + 232} 118C${x + 250} 138 ${x + 270} 138 ${x + 290} 118`, 'z-line'), fort, confucius, banyan(x + 258, G, .72), banyan(x + 406, G + 2, .95)].join('');
 }
 
 /* ---------- 第二天：古坑綠色隧道、杉林溪的瀑布與杉木林 ---------- */
@@ -158,12 +158,12 @@ const car = (n, x, y) => ({ n, id: `car${n}`, cls: 'pz-car', toy: 'car', x, y, w
 const glow = (n, id, cx, cy, w, h) => ({ n, id: `glow-${id}`, cls: 'pz-glow', x: cx - w / 2, y: cy - h / 2, w, h, svg: '' });
 
 export const SPRITES = [
-  glow(1, 'fort', 206, 142, 70, 80), glow(1, 'chihkan', 330, 148, 140, 80),
+  glow(1, 'fort', 206, 142, 70, 80), glow(1, 'confucius', 330, 148, 140, 80),
   glow(3, 'station', 214, 166, 110, 50),
   ...[[238, 121, 1], [252, 129, 0], [266, 129, 1], [280, 122, 0]].map(([x, y, red], i) => (
     { n: 1, id: `lan${i}`, cls: 'pz-lan', toy: 'lantern', x: x - 9, y: y - 4, w: 18, h: 24, svg: spr('-9 -5 18 26', 18, 26, `${path('M0 -4v4', 'z-line')}${rect(-4, 0, 8, 2, 'z-k')}${path('M-4.4 2C-7 6 -7 12 -4.4 15.5H4.4C7 12 7 6 4.4 2z', red ? 'z-r lan-f' : 'z-w lan-f')}${path('M-6 6.6h12M-6 11h12', 'z-thin')}${rect(-4, 15.5, 8, 2, 'z-k')}`) })),
   { n: 1, id: 'fort', cls: 'pz-hit', toy: 'fort', x: 171, y: 80, w: 62, h: 108, svg: '' },
-  { n: 1, id: 'chihkan', cls: 'pz-hit', toy: 'chihkan', x: 275, y: 98, w: 110, h: 90, svg: '' },
+  { n: 1, id: 'confucius', cls: 'pz-hit', toy: 'confucius', x: 275, y: 98, w: 110, h: 90, svg: '' },
   { n: 2, id: 'tunnel', cls: 'pz-hit', toy: 'tunnel', x: 156, y: 108, w: 120, h: 80, svg: '' },
   { n: 2, id: 'fall', cls: 'pz-hit', toy: 'fall', x: 314, y: 74, w: 60, h: 114, svg: '' },
   { n: 3, id: 'station', cls: 'pz-hit', toy: 'station', x: 158, y: 134, w: 112, h: 56, svg: '' },

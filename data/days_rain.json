@@ -30,7 +30,7 @@
       "detail": "計程車約 5 分（估計）",
       "minutes": 5
      },
-     "restLeg": "d1-a",
+     "restLeg": "r1-a",
      "cost": {
       "min": 85,
       "max": 120
@@ -91,11 +91,25 @@
       "detail": "約 16–20 分。約在府前路門口上車",
       "minutes": 18
      },
-     "restLeg": "d1-b",
+     "restLeg": "r1-b",
      "mapQuery": "文章牛肉湯 安平總店"
     },
     {
-     "ref": "d1-08"
+     "id": "r1-08",
+     "time": "12:20",
+     "endTime": "13:15",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：文章牛肉湯",
+     "spotId": "wenzhang",
+     "cost": {
+      "min": 700,
+      "max": 1000
+     },
+     "pay": "cash",
+     "alts": [
+      "zhoushi"
+     ]
     },
     {
      "id": "r1-09",
@@ -132,7 +146,7 @@
       "detail": "約 15–20 分",
       "minutes": 20
      },
-     "restLeg": "d1-c",
+     "restLeg": "r1-c",
      "mapQuery": "台南市北區成功路96號"
     },
     {
