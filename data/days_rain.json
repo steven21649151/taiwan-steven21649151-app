@@ -5,11 +5,11 @@
  "days": [
   {
    "n": 1,
-   "title": "一路開到台南，下雨逛老建築",
-   "summary": "上午一樣分四段開。下午改逛室內的司法博物館和文學館。",
+   "title": "老城區看館，下午早點休息",
+   "summary": "早上改搭計程車，看文學館和司法博物館；中午車子來接，去安平吃牛肉湯。",
    "costEstimate": {
-    "min": 2000,
-    "max": 3000
+    "min": 1700,
+    "max": 2500
    },
    "items": [
     {
@@ -19,31 +19,52 @@
      "ref": "d1-02"
     },
     {
-     "ref": "d1-03"
+     "id": "r1-03",
+     "time": "08:40",
+     "endTime": "08:55",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "計程車去國華街",
+     "transit": {
+      "mode": "car",
+      "detail": "計程車約 5 分（估計）",
+      "minutes": 5
+     },
+     "restLeg": "d1-a",
+     "cost": {
+      "min": 85,
+      "max": 120
+     },
+     "pay": "cash",
+     "mapQuery": "一味品碗粿 國華街三段177號"
     },
     {
      "ref": "d1-04"
     },
     {
-     "ref": "d1-05"
+     "id": "r1-05",
+     "time": "09:35",
+     "endTime": "10:45",
+     "segment": "morning",
+     "kind": "sight",
+     "title": "國立臺灣文學館",
+     "spotId": "literature-museum",
+     "cost": {
+      "min": 85,
+      "max": 120
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "計程車約 5 分（估計）",
+      "minutes": 5
+     }
     },
     {
-     "ref": "d1-06"
-    },
-    {
-     "ref": "d1-07"
-    },
-    {
-     "ref": "d1-08"
-    },
-    {
-     "ref": "d1-09"
-    },
-    {
-     "id": "r1-10",
-     "time": "13:30",
-     "endTime": "14:45",
-     "segment": "afternoon",
+     "id": "r1-06",
+     "time": "10:55",
+     "endTime": "12:00",
+     "segment": "morning",
      "kind": "sight",
      "title": "司法博物館",
      "spotId": "judicial-museum",
@@ -53,33 +74,86 @@
      },
      "pay": "free",
      "transit": {
-      "mode": "car",
-      "detail": "約 20 分",
-      "minutes": 20
-     }
-    },
-    {
-     "id": "r1-11",
-     "time": "14:55",
-     "endTime": "16:10",
-     "segment": "afternoon",
-     "kind": "sight",
-     "title": "國立臺灣文學館",
-     "spotId": "literature-museum",
-     "transit": {
       "mode": "walk",
       "detail": "走路約 10 分（估計）",
       "minutes": 10
      }
     },
     {
-     "ref": "d1-13"
+     "id": "r1-07",
+     "time": "12:00",
+     "endTime": "12:20",
+     "segment": "noon",
+     "kind": "transit",
+     "title": "車子來司法博物館接，去安平",
+     "transit": {
+      "mode": "car",
+      "detail": "約 16–20 分。約在府前路門口上車",
+      "minutes": 18
+     },
+     "restLeg": "d1-b",
+     "mapQuery": "文章牛肉湯 安平總店"
+    },
+    {
+     "ref": "d1-08"
+    },
+    {
+     "id": "r1-09",
+     "time": "13:25",
+     "endTime": "14:40",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "安平樹屋・德記洋行",
+     "spotId": "anping-treehouse",
+     "cost": {
+      "min": 140,
+      "max": 210
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5 分",
+      "minutes": 5
+     },
+     "tips": [
+      "室內比較多，地上濕的時候樹根和台階會滑",
+      "雨很大就直接回民宿休息"
+     ]
+    },
+    {
+     "id": "r1-12",
+     "time": "14:45",
+     "endTime": "15:10",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "安平 → 4 Design Inn",
+     "transit": {
+      "mode": "car",
+      "detail": "約 15–20 分",
+      "minutes": 20
+     },
+     "restLeg": "d1-c",
+     "mapQuery": "台南市北區成功路96號"
+    },
+    {
+     "id": "r1-13",
+     "time": "15:10",
+     "endTime": "17:45",
+     "segment": "afternoon",
+     "kind": "hotel",
+     "title": "入住 4 Design Inn，休息",
+     "spotId": "hotel-4design",
+     "tips": [
+      "還不能入住的話，先放行李，去附近找間咖啡店坐"
+     ],
+     "booking": {
+      "required": true,
+      "packId": "pk-call-4d",
+      "note": "入住時間和停車還沒確認，出發前打 **0982-050400** 問"
+     }
     },
     {
      "ref": "d1-14"
-    },
-    {
-     "ref": "d1-15"
     },
     {
      "ref": "d1-16"
@@ -88,11 +162,11 @@
   },
   {
    "n": 2,
-   "title": "鳳梨酥、愛木村，不上杉林溪",
-   "summary": "下雨或起霧就不開杉林溪那段山路，下午直接到溪頭。記得一樣天黑前到民宿。",
+   "title": "鳳梨酥、看斷層，不上杉林溪",
+   "summary": "下雨或起霧就不開杉林溪那段山路，改看室內的車籠埔斷層保存園區，下午直接到溪頭住。",
    "costEstimate": {
-    "min": 3400,
-    "max": 4700
+    "min": 3200,
+    "max": 5100
    },
    "items": [
     {
@@ -110,160 +184,22 @@
     {
      "id": "r2-05",
      "time": "10:35",
-     "endTime": "11:10",
+     "endTime": "11:20",
      "segment": "morning",
      "kind": "transit",
-     "title": "旺萊山 → 愛木村",
+     "title": "旺萊山 → 車籠埔斷層保存園區",
      "transit": {
       "mode": "car",
-      "detail": "約 30–35 分（估計）",
-      "minutes": 33
+      "detail": "約 38 分，51 公里。中間有**古坑服務區**",
+      "minutes": 38
      },
-     "mapQuery": "愛木村觀光工廠 嘉義"
-    },
-    {
-     "id": "r2-06",
-     "time": "11:10",
-     "endTime": "12:10",
-     "segment": "morning",
-     "kind": "sight",
-     "title": "愛木村",
-     "spotId": "imuc",
-     "cost": {
-      "min": 300,
-      "max": 300
-     },
-     "pay": "cash"
-    },
-    {
-     "id": "r2-07",
-     "time": "12:10",
-     "endTime": "13:00",
-     "segment": "noon",
-     "kind": "transit",
-     "title": "愛木村 → 竹山紫南宮",
-     "transit": {
-      "mode": "car",
-      "detail": "約 48 分，中間有**古坑服務區**",
-      "minutes": 48
-     },
-     "restLeg": "d2-b",
-     "mapQuery": "竹山紫南宮"
-    },
-    {
-     "id": "r2-08",
-     "time": "13:00",
-     "endTime": "14:00",
-     "segment": "noon",
-     "kind": "meal",
-     "title": "午餐：甕缸雞",
-     "spotId": "chicken35",
-     "cost": {
-      "min": 900,
-      "max": 1200
-     },
-     "pay": "cash"
-    },
-    {
-     "id": "r2-09",
-     "time": "14:00",
-     "endTime": "14:35",
-     "segment": "afternoon",
-     "kind": "sight",
-     "title": "紫南宮",
-     "spotId": "zinan",
-     "cost": {
-      "min": 0,
-      "max": 0
-     },
-     "pay": "free",
-     "transit": {
-      "mode": "walk",
-      "detail": "就在旁邊",
-      "minutes": 3
-     },
-     "tips": [
-      "上山前每個人都去上廁所"
-     ]
-    },
-    {
-     "id": "r2-10",
-     "time": "14:35",
-     "endTime": "15:15",
-     "segment": "afternoon",
-     "kind": "transit",
-     "title": "紫南宮 → 溪頭聖馬洛民宿",
-     "transit": {
-      "mode": "car",
-      "detail": "約 37 分，24 公里，只開到溪頭，不走上面那段",
-      "minutes": 37
-     },
-     "restLeg": "d2-c",
-     "mapQuery": "溪頭聖馬洛民宿"
-    },
-    {
-     "id": "r2-11",
-     "time": "15:15",
-     "endTime": "16:00",
-     "segment": "afternoon",
-     "kind": "hotel",
-     "title": "入住聖馬洛民宿",
-     "spotId": "hotel-saintmalo",
-     "booking": {
-      "required": true,
-      "packId": "pk-call-sm",
-      "note": "入住時間、停車、早餐時間出發前打 **049-2612628** 確認"
-     }
-    },
-    {
-     "id": "r2-12",
-     "time": "16:10",
-     "endTime": "18:00",
-     "segment": "afternoon",
-     "kind": "shopping",
-     "title": "妖怪村慢慢逛",
-     "spotId": "monster-village",
-     "cost": {
-      "min": 0,
-      "max": 300
-     }
-    },
-    {
-     "ref": "d2-13"
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "title": "看斷層、吃熱鍋，回宜蘭老家",
-   "summary": "溪頭改成室內的車籠埔斷層保存園區。進雪山隧道前記得在石碇上廁所。",
-   "costEstimate": {
-    "min": 1700,
-    "max": 2500
-   },
-   "items": [
-    {
-     "ref": "d3-01"
-    },
-    {
-     "id": "r3-02",
-     "time": "08:35",
-     "endTime": "09:10",
-     "segment": "morning",
-     "kind": "transit",
-     "title": "溪頭 → 車籠埔斷層保存園區",
-     "transit": {
-      "mode": "car",
-      "detail": "約 33 分",
-      "minutes": 33
-     },
-     "restLeg": "d3-a",
+     "restLeg": "d2-r",
      "mapQuery": "車籠埔斷層保存園區"
     },
     {
-     "id": "r3-03",
-     "time": "09:10",
-     "endTime": "10:45",
+     "id": "r2-06",
+     "time": "11:20",
+     "endTime": "12:45",
      "segment": "morning",
      "kind": "sight",
      "title": "車籠埔斷層保存園區",
@@ -275,24 +211,132 @@
      "pay": "cash"
     },
     {
-     "id": "r3-04",
-     "time": "10:45",
-     "endTime": "11:10",
-     "segment": "morning",
+     "id": "r2-07",
+     "time": "12:45",
+     "endTime": "13:00",
+     "segment": "noon",
      "kind": "transit",
      "title": "車籠埔 → 鹿谷吃午餐",
      "transit": {
       "mode": "car",
-      "detail": "往回開約 20–25 分（估計）。不想折返，就直接上國道到清水服務區吃",
-      "minutes": 23
+      "detail": "約 13 分，9 公里",
+      "minutes": 13
      },
-     "mapQuery": "菇神 鹿谷店 中正路二段350號"
+     "restLeg": "d2-c",
+     "mapQuery": "35甕缸雞鹿谷總店"
     },
     {
-     "ref": "d3-04"
+     "id": "r2-08",
+     "time": "13:00",
+     "endTime": "14:00",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐：甕缸雞",
+     "spotId": "chicken35-lugu",
+     "cost": {
+      "min": 900,
+      "max": 1200
+     },
+     "pay": "cash",
+     "alts": [
+      "gushen"
+     ],
+     "tips": [
+      "**吃完每個人都上廁所**，再來就是山路"
+     ]
     },
     {
-     "ref": "d3-05"
+     "id": "r2-09",
+     "time": "14:00",
+     "endTime": "14:20",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "鹿谷 → 溪頭妖怪村",
+     "transit": {
+      "mode": "car",
+      "detail": "約 17 分，11 公里，只開到溪頭，不走上面那段",
+      "minutes": 17
+     },
+     "restLeg": "d2-d",
+     "mapQuery": "妖怪村 溪頭"
+    },
+    {
+     "id": "r2-10",
+     "time": "14:20",
+     "endTime": "16:00",
+     "segment": "afternoon",
+     "kind": "shopping",
+     "title": "妖怪村慢慢逛",
+     "spotId": "monster-village",
+     "cost": {
+      "min": 0,
+      "max": 300
+     }
+    },
+    {
+     "id": "r2-11",
+     "time": "16:05",
+     "endTime": "18:00",
+     "segment": "afternoon",
+     "kind": "hotel",
+     "title": "入住聖馬洛民宿，休息",
+     "spotId": "hotel-saintmalo",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5 分",
+      "minutes": 5
+     },
+     "booking": {
+      "required": true,
+      "packId": "pk-call-sm",
+      "note": "入住時間、停車、早餐時間出發前打 **049-2612628** 確認"
+     }
+    },
+    {
+     "ref": "d2-14"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "車埕、向山看湖，回宜蘭老家",
+   "summary": "跳過集集和水社碼頭，留在室內。進雪山隧道前記得在石碇上廁所。",
+   "costEstimate": {
+    "min": 1200,
+    "max": 2200
+   },
+   "items": [
+    {
+     "ref": "d3-01"
+    },
+    {
+     "id": "r3-02",
+     "time": "08:30",
+     "endTime": "09:25",
+     "segment": "morning",
+     "kind": "transit",
+     "title": "聖馬洛民宿 → 車埕",
+     "transit": {
+      "mode": "car",
+      "detail": "約 50 分，會經過集集，想上廁所就停集集車站",
+      "minutes": 50
+     },
+     "restLeg": "d3-a",
+     "mapQuery": "車埕木業展示館"
+    },
+    {
+     "id": "r3-05",
+     "time": "09:25",
+     "endTime": "11:10",
+     "segment": "morning",
+     "kind": "sight",
+     "title": "車埕木業展示館慢慢看",
+     "spotId": "checheng",
+     "cost": {
+      "min": 0,
+      "max": 300
+     },
+     "pay": "cash"
     },
     {
      "ref": "d3-06"
@@ -301,13 +345,55 @@
      "ref": "d3-07"
     },
     {
-     "ref": "d3-08"
-    },
-    {
-     "ref": "d3-09"
+     "id": "r3-09",
+     "time": "12:50",
+     "endTime": "13:50",
+     "segment": "noon",
+     "kind": "sight",
+     "title": "向山遊客中心",
+     "spotId": "xiangshan",
+     "cost": {
+      "min": 0,
+      "max": 100
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 8 分（估計）",
+      "minutes": 8
+     },
+     "tips": [
+      "室內看湖，喝杯咖啡",
+      "**出發前每個人都上廁所**"
+     ],
+     "cutoff": {
+      "time": "13:50",
+      "label": "要出發"
+     }
     },
     {
      "ref": "d3-10"
+    },
+    {
+     "ref": "d3-11"
+    },
+    {
+     "ref": "d3-12"
+    },
+    {
+     "ref": "d3-13"
+    },
+    {
+     "ref": "d3-14"
+    },
+    {
+     "ref": "d3-15"
+    },
+    {
+     "ref": "d3-16"
+    },
+    {
+     "ref": "d3-17"
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
   "name": "台灣三日 2027",
   "short_name": "台灣三日",
-  "description": "台灣三日（台南・溪頭・宜蘭）自駕行程隨身 App，附沿路休息站和廁所",
+  "description": "台灣三日（台南・溪頭・日月潭）行程隨身 App，附沿路休息站和廁所",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

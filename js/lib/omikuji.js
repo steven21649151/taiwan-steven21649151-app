@@ -37,16 +37,19 @@ const MISSIONS = [
   { n: 1, spot: 'chihkan', text: '數一數赤崁樓前面有幾隻馱著石碑的贔屭' },
   { n: 1, spot: 'judicial-museum', text: '站在圓頂正下方，抬頭拍一張對稱的照片' },
   { n: 2, spot: 'wonglaishan', text: '跟大鳳梨合照，順便比較誰的頭髮比較像' },
-  { n: 2, spot: 'zinan', text: '去看看紫南宮有名的廁所，給它打個分數' },
+  { n: 1, spot: 'confucius', text: '在孔廟大成殿找一塊最喜歡的匾額，唸出上面的字' },
+  { n: 2, spot: 'gukeng-tunnel', text: '站在綠色隧道正中間，拍一張全家背影' },
+  { n: 2, spot: 'fault-park', text: '站在斷層前面，找出地層錯開的那條線' },
   { n: 2, spot: 'sunlinksea', text: '在瀑布前面深呼吸三次，聽水聲三十秒' },
   { n: 2, spot: 'monster-village', text: '找一隻長得最像家人的妖怪' },
-  { n: 3, spot: 'xitou', text: '在大學池的竹橋上，拍一張全家走路的照片' },
-  { n: 3, spot: 'fault-park', text: '站在斷層前面，找出地層錯開的那條線' },
+  { n: 3, spot: 'jiji', text: '在集集車站門口，拍一張像老照片的全家合照' },
+  { n: 3, spot: 'checheng', text: '在車埕找一樣最想搬回家的木頭東西' },
+  { n: 3, spot: 'xiangshan', text: '在向山看湖，全家一起安靜三十秒' },
   { n: 3, text: '出雪山隧道的那一刻，看誰先看到蘭陽平原' },
 ];
 const BEFORE = [
   { text: '出發前的待辦，今天劃掉一件', href: '#/tools/packing' },
-  { text: '看一次第一天沿路要停哪幾個休息站', href: '#/tools/rest' },
+  { text: '看一次第三天沿路要停哪幾個休息站', href: '#/tools/rest' },
   { text: '翻一翻三天行程，選出最期待的一站', href: '#/day/2' },
   { text: '打開手帳，試拍一張照片', href: '#/tools/journal' },
 ];

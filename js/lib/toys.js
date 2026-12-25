@@ -9,14 +9,14 @@ const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="$
 // say 照順序輪流講；over 是疊上去的小動畫（座標＝那張小圖自己的左上角起算）
 const stars = (w, h) => svg(w, h, star(w * .5, 8, 9, 0) + star(w * .22, h * .35, 7, 140) + star(w * .8, h * .33, 7, 260) + star(w * .5, h * .55, 6, 380));
 const TOYS = {
-  car:      { say: { 1: ['出發，往台南！', '想上廁所要說喔'], 2: ['上山囉，慢慢開', '會暈車的坐前面'], 3: ['回宜蘭老家！', '過雪隧前先上廁所'] } },
+  car:      { say: { 1: ['中午車來了！', '往安平出發'], 2: ['上山囉，慢慢開', '會暈車的坐前面'], 3: ['回宜蘭老家！', '過雪隧前先上廁所'] } },
   lantern:  { say: ['亮', '點亮了'], act: (el) => el.classList.toggle('lit') },
   fort:     { say: ['我看得到海喔', '紅磚牆最好拍'], over: () => stars(70, 120) },
-  chihkan:  { say: ['晚上點燈更好看', '這裡以前叫普羅民遮城'], over: () => stars(110, 90) },
+  chihkan:  { say: ['早上人比較少', '這裡以前叫普羅民遮城'], over: () => stars(110, 90) },
   fall:     { say: ['嘩啦啦…', '山上涼，外套穿好'], over: () => svg(60, 120, [10, 24, 38, 50].map((x, i) => `<circle class="tf-drop" style="--d:${i * 80}ms;--x:${(i - 1.5) * 12}px" cx="${x}" cy="100" r="${2 + i % 2}"/>`).join('')) },
-  temple:   { say: ['借發財金要帶身分證', '廁所很乾淨'], over: () => '<i class="tf-coin"><b>財</b></i>', lift: 34 },
+  tunnel:   { say: ['樹好高喔', '走一走，活動一下'], over: () => svg(120, 80, [20, 40, 60, 80, 100].map((x, i) => `<path class="tf-leaf" style="--d:${i * 130}ms;--x:${-10 - i * 4}px" d="M${x} ${16 + i % 2 * 9}c5-1 9 1 12 5-5 1-9 0-12-5z"/>`).join('')) },
   bamboo:   { say: ['沙沙…', '沙沙沙…'], over: () => svg(44, 168, [4, 14, 24, 34, 10, 30].map((x, i) => `<path class="tf-leaf" style="--d:${i * 130}ms;--x:${-16 - i * 7}px" d="M${x} ${14 + i * 9}c5-1 9 1 12 5-5 1-9 0-12-5z"/>`).join('')) },
-  bridge:   { say: ['大學池到了', '走慢一點，竹橋會滑'], over: () => stars(110, 60) },
+  station:  { say: ['集集車站到了', '嘟嘟，小火車'], over: () => stars(110, 60) },
   turtle:   { say: ['龜山島！', '看到我就快到家了'] },
 };
 const DAY_TOY = { 1: 'lantern', 2: 'fall', 3: 'turtle' };

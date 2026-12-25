@@ -33,6 +33,8 @@ export async function render(root) {
             ${ext(nearbyUrl('醫院 急診'), '找附近的急診 →')}</li>
           <li><b>在杉林溪、溪頭</b>：先找園區服務人員，他們最清楚怎麼下山最快。離醫院比較遠，早一點決定。
             ${ext(mapsUrl('竹山秀傳醫院'), '導航到竹山秀傳醫院 →')}</li>
+          <li><b>在日月潭、車埕</b>：找埔里的大醫院。
+            ${ext(mapsUrl('埔里基督教醫院'), '導航到埔里基督教醫院 →')}</li>
         </ol>
       </section>
 

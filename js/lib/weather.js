@@ -16,12 +16,13 @@ export const WINDOW_DAYS = 15;          // 今天＋15 天＝Open-Meteo 的 16 �
 export const RAIN_ON = 60;              // ≥ 這個 % 建議雨天版
 const RAIN_OFF = 30;                    // 雨天版時 ≤ 這個 % 建議切回
 
-// 每天看哪個城市的預報（D1 台南，D2、D3 山上）
+// 每天看哪個城市的預報（D1 台南，D2 溪頭、D3 日月潭）
 const LOCS = {
   tainan: { lat: 22.99, lon: 120.20, name: '台南' },
   xitou:  { lat: 23.67, lon: 120.80, name: '溪頭' },
+  sunmoon: { lat: 23.86, lon: 120.91, name: '日月潭' },
 };
-const DAY_LOC = { 1: 'tainan', 2: 'xitou', 3: 'xitou' };
+const DAY_LOC = { 1: 'tainan', 2: 'xitou', 3: 'sunmoon' };
 const LOC_KEYS = Object.keys(LOCS);
 
 // WMO 天氣代碼 → 文字＋圖示
