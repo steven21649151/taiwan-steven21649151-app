@@ -21,7 +21,7 @@ export async function render(root, params, ctx) {
           <button type="button" class="chip" data-plan="rain">🌧 雨天版</button>
         </div>
         <div class="small faint" style="margin-top:8px;line-height:1.6">
-          雨天版：1/27 早上改看文學館、司法博物館，不去四草；1/28 不上杉林溪，改車籠埔斷層保存園區；1/29 跳過集集和水社碼頭，留在室內。
+          雨天版：1/27 早上改看文學館、司法博物館，下午在林百貨裡面逛；1/28 不上杉林溪，改車籠埔斷層保存園區；1/29 跳過集集和水社碼頭，留在室內。
         </div>
       </section>
 

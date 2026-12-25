@@ -25,6 +25,24 @@ const LOCS = {
 const DAY_LOC = { 1: 'tainan', 2: 'xitou', 3: 'sunmoon' };
 const LOC_KEYS = Object.keys(LOCS);
 
+// 還沒有預報時顯示的歷年一月平均（中央氣象署 1991–2020 月平均；溪頭沒有測站，用高度差不多的日月潭站）
+const NORMALS = {
+  1: { place: '台南', hi: 23, lo: 15, wet: 4, wear: '白天薄外套，晚上加一件' },
+  2: { place: '溪頭（用日月潭站）', hi: 19, lo: 11, wet: 8, wear: '厚外套、帽子；杉林溪再少 3–4 度（估計）' },
+  3: { place: '日月潭', hi: 19, lo: 11, wet: 8, wear: '外套穿著。晚上到宜蘭約 14 度，常下雨，帶傘' },
+};
+function normalInner(n) {
+  const v = NORMALS[n];
+  if (!v) return '';
+  return `
+    <div class="wx-strip normal" role="group" aria-label="${v.place}歷年一月平均天氣">
+      <span class="wx-ic">${ic('sun', 'sm')}</span>
+      <span class="wx-main"><b>一月平均</b><span class="num">${v.hi}° / ${v.lo}°</span><span class="wx-pop">一個月約 ${v.wet} 天下雨</span></span>
+      <span class="wx-wear">${v.wear}</span>
+      <span class="wx-src">${v.place}，不是預報。中央氣象署 1991–2020 年平均，1/12 起換成真正的預報</span>
+    </div>`;
+}
+
 // WMO 天氣代碼 → 文字＋圖示
 function describe(code) {
   const c = Number(code);
@@ -74,9 +92,9 @@ function ago(iso) {
 
 // 一條天氣列（沒資料或不在範圍內回 ''）。opts：{ plan:'sunny'|'rain', rainable:boolean }
 export function wxInner(n, date, { plan = 'sunny', rainable = false } = {}) {
-  if (!date || !inWindow(date)) return '';
-  const f = forecastFor(n, date);
-  if (!f) return '';
+  if (!date || dayDiff(todayISO(), date) < 0) return '';
+  const f = inWindow(date) ? forecastFor(n, date) : null;
+  if (!f) return normalInner(n);
   const d = describe(f.code);
   const pop = Number.isFinite(f.pop) ? f.pop : null;
   const wet = pop != null && pop >= RAIN_ON;

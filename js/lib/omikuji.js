@@ -34,7 +34,8 @@ const SLIPS = [
 const MISSIONS = [
   { n: 1, spot: 'anping-treehouse', text: '在樹屋找一條長得最像龍的榕樹根，拍下來' },
   { n: 1, spot: 'anping-fort', text: '找到古堡那面老紅磚牆，全家合照一張' },
-  { n: 1, spot: 'sicao', text: '坐竹筏時，找一隻白鷺鷥或招潮蟹' },
+  { n: 1, spot: 'dayu', text: '走進大鯨魚的肚子，抬頭找到彩色玻璃拼的台灣' },
+  { n: 1, spot: 'hayashi', text: '在林百貨頂樓找到小神社，許一個平安的願望' },
   { n: 1, spot: 'judicial-museum', text: '站在圓頂正下方，抬頭拍一張對稱的照片' },
   { n: 2, spot: 'wonglaishan', text: '跟大鳳梨合照，順便比較誰的頭髮比較像' },
   { n: 1, spot: 'confucius', text: '在孔廟大成殿找一塊最喜歡的匾額，唸出上面的字' },

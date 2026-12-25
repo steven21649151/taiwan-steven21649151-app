@@ -81,6 +81,7 @@ export async function render(root, params, ctx) {
         <div id="spotPhotos"></div>
         ${section('基本資料', renderFacts(spot))}
         ${showCautions ? section('注意事項', renderCautions(spot.cautions)) : ''}
+        ${renderSwap(spot, ctx)}
 
         <div class="actions-row">
           ${spot.tel ? `<a class="btn" href="tel:${escapeHtml(spot.tel.replace(/[^\d+]/g, ''))}">📱 打電話</a>` : ''}
@@ -149,6 +150,20 @@ function section(title, body) {
 function renderList(items) {
   if (!Array.isArray(items) || items.length === 0) return '';
   return `<ul class="guide">${items.map(g => `<li>${mdInline(g)}</li>`).join('')}</ul>`;
+}
+
+// 餐廳頁最下面：同一餐可以換哪幾家（spots.json 的 swap）
+function renderSwap(spot, ctx) {
+  const all = ctx.data.spots || [];
+  return (spot.swap || []).map(g => {
+    const list = g.ids.map(id => all.find(s => s.id === id)).filter(Boolean);
+    if (!list.length) return '';
+    return section(`${escapeHtml(g.label)}，也可以換這家`, `<ul class="swap">${list.map(s => `
+      <li><a href="#/spot/${encodeURIComponent(s.id)}">
+        ${s.hasPhoto ? `<img src="./photos/${s.id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+        <span><b>${escapeHtml(s.nameZh || s.name)}</b><small>${escapeHtml(s.oneLine || '')}</small></span>
+      </a></li>`).join('')}</ul>`);
+  }).join('');
 }
 
 function renderFacts(spot) {

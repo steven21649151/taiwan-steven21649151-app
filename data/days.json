@@ -1,15 +1,15 @@
 {
  "_meta": {
-  "version": "3.0",
+  "version": "4.0",
   "updated": "2026-12-25",
-  "source": "10_詳細行程_v3.md",
+  "source": "10_詳細行程_v4.md",
   "cost": "新台幣，三個人合計",
   "restLeg": "對應 rest.json 的 legs[].id"
  },
  "budget": {
-  "totalTwd": 15800,
+  "totalTwd": 18400,
   "asOf": "2026-12-25",
-  "source": "10_詳細行程_v3.md「04 預算」",
+  "source": "10_詳細行程_v4.md「04 預算」",
   "note": "三個人合計，全部新台幣，從到台南開始算",
   "lines": [
    {
@@ -19,12 +19,13 @@
     "prepaid": true
    },
    {
-    "label": "餐費（三人）",
-    "twd": 5100
+    "label": "餐費（三人，八餐）",
+    "short": "餐費",
+    "twd": 8300
    },
    {
-    "label": "門票、船票（三人都算全票）",
-    "twd": 2300
+    "label": "門票、杉林溪停車（三人都算全票）",
+    "twd": 1700
    },
    {
     "label": "油錢（約 560 公里）",
@@ -50,11 +51,11 @@
    "date": "2027-01-27",
    "weekday": "三",
    "kanji": "南",
-   "title": "早上搭公車逛安平，下午坐竹筏",
-   "summary": "8:00 到台南火車站。早上搭公車去安平，中午車子來安平古堡接，下午開車去四草坐竹筏、逛孔廟。奇美博物館星期三公休。",
+   "title": "早上搭公車逛安平，下午逛府城老街區",
+   "summary": "8:00 到台南火車站。早上搭公車去安平，中午車子來安平古堡接。下午先看大鯨魚，再停一次車，走路逛林百貨、司法博物館和孔廟，晚上吃老房子台菜。",
    "costEstimate": {
-    "min": 2000,
-    "max": 3600
+    "min": 3500,
+    "max": 5800
    },
    "tipIds": [],
    "items": [
@@ -214,64 +215,110 @@
      },
      "pay": "cash",
      "alts": [
-      "zhoushi"
+      "zhoushi",
+      "chenjia"
      ]
     },
     {
      "id": "d1-11",
      "time": "13:30",
-     "endTime": "13:45",
+     "endTime": "13:40",
      "segment": "afternoon",
      "kind": "transit",
-     "title": "安平 → 四草",
+     "title": "文章牛肉湯 → 大魚的祝福",
      "transit": {
       "mode": "car",
-      "detail": "約 12 分，6.5 公里",
-      "minutes": 12
+      "detail": "約 3 分，1 公里",
+      "minutes": 3
      },
      "restLeg": "d1-b",
-     "mapQuery": "四草綠色隧道（大眾廟）"
+     "mapQuery": "大魚的祝福 台南"
     },
     {
      "id": "d1-12",
-     "time": "13:45",
-     "endTime": "14:55",
+     "time": "13:40",
+     "endTime": "14:05",
      "segment": "afternoon",
      "kind": "sight",
-     "title": "四草綠色隧道坐竹筏",
-     "spotId": "sicao",
+     "title": "大魚的祝福：走進鯨魚肚子",
+     "spotId": "dayu",
      "cost": {
-      "min": 300,
-      "max": 600
+      "min": 0,
+      "max": 0
      },
-     "pay": "cash",
-     "cutoff": {
-      "time": "16:00",
-      "label": "後換不到票"
-     },
+     "pay": "free",
      "tips": [
-      "平日固定班 **14:30**，人夠的話會提早開"
+      "吃飽走一走，全部是平路",
+      "風大就拍張照，早點去林百貨"
      ]
     },
     {
      "id": "d1-13",
-     "time": "14:55",
-     "endTime": "15:25",
+     "time": "14:05",
+     "endTime": "14:30",
      "segment": "afternoon",
      "kind": "transit",
-     "title": "四草 → 孔廟",
+     "title": "安平 → 臺灣文學館停車場",
      "transit": {
       "mode": "car",
-      "detail": "約 25 分，12 公里",
-      "minutes": 25
+      "detail": "約 14 分，5 公里。停友愛街的**臺灣文學館地下停車場**，後面三個點都用走的",
+      "minutes": 14
      },
      "restLeg": "d1-c",
-     "mapQuery": "臺南孔廟"
+     "mapQuery": "國立臺灣文學館地下停車場"
+    },
+    {
+     "id": "d1-20",
+     "time": "14:35",
+     "endTime": "15:10",
+     "segment": "afternoon",
+     "kind": "shopping",
+     "title": "林百貨：頂樓小神社、伴手禮",
+     "spotId": "hayashi",
+     "cost": {
+      "min": 0,
+      "max": 500
+     },
+     "pay": "card",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 4 分（估計）",
+      "minutes": 4
+     },
+     "tips": [
+      "先坐電梯到頂樓，再一層一層走下來"
+     ]
+    },
+    {
+     "id": "d1-21",
+     "time": "15:20",
+     "endTime": "16:15",
+     "segment": "afternoon",
+     "kind": "sight",
+     "title": "司法博物館",
+     "spotId": "judicial-museum",
+     "cost": {
+      "min": 0,
+      "max": 0
+     },
+     "pay": "free",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 6 分",
+      "minutes": 6
+     },
+     "cutoff": {
+      "time": "17:00",
+      "label": "關門"
+     },
+     "tips": [
+      "有椅子、有冷氣，爸媽可以坐著休息"
+     ]
     },
     {
      "id": "d1-17",
-     "time": "15:25",
-     "endTime": "16:15",
+     "time": "16:25",
+     "endTime": "17:10",
      "segment": "afternoon",
      "kind": "sight",
      "title": "孔廟、府中街",
@@ -281,29 +328,40 @@
       "max": 210
      },
      "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 9 分",
+      "minutes": 9
+     },
      "tips": [
-      "還有力氣可以走去**司法博物館**，約 4 分鐘，免費，17:00 關"
+      "下午點心：**莉莉水果店** 的水果冰",
+      "不想走那麼多，就把車先開到孔廟附近再停"
      ]
     },
     {
      "id": "d1-18",
-     "time": "16:15",
-     "endTime": "16:35",
+     "time": "17:15",
+     "endTime": "17:30",
      "segment": "afternoon",
      "kind": "transit",
-     "title": "孔廟 → 4 Design Inn",
+     "title": "臺灣文學館停車場 → 4 Design Inn",
      "transit": {
       "mode": "car",
-      "detail": "約 10–15 分（估計），下班時間會塞一點",
-      "minutes": 15
+      "detail": "約 5–10 分，下班時間會塞一點",
+      "minutes": 10
      },
      "restLeg": "d1-d",
-     "mapQuery": "台南市北區成功路96號"
+     "mapQuery": "台南市北區成功路96號",
+     "cost": {
+      "min": 100,
+      "max": 200
+     },
+     "pay": "cash"
     },
     {
      "id": "d1-19",
-     "time": "16:35",
-     "endTime": "17:45",
+     "time": "17:30",
+     "endTime": "18:05",
      "segment": "afternoon",
      "kind": "hotel",
      "title": "入住 4 Design Inn，休息一下",
@@ -319,34 +377,40 @@
     },
     {
      "id": "d1-14",
-     "time": "18:00",
-     "endTime": "18:50",
+     "time": "18:15",
+     "endTime": "19:30",
      "segment": "night",
      "kind": "meal",
-     "title": "晚餐：度小月擔仔麵",
-     "spotId": "duhsiaoyueh",
+     "title": "晚餐：筑馨居台菜",
+     "spotId": "zhuxinju",
      "cost": {
-      "min": 450,
-      "max": 750
+      "min": 2100,
+      "max": 2700
      },
      "pay": "cash",
      "transit": {
       "mode": "car",
-      "detail": "開車或計程車約 10 分（估計）",
-      "minutes": 10
+      "detail": "計程車約 4 分，1.3 公里；走路約 19 分",
+      "minutes": 4
      },
      "alts": [
-      "aming"
+      "asha",
+      "aming",
+      "jipin"
      ],
-     "cutoff": {
-      "time": "19:00",
-      "label": "前要入座，19:50 打烊"
-     }
+     "booking": {
+      "required": true,
+      "packId": "pk-zhu",
+      "note": "一定要先訂位：**0927-307890**"
+     },
+     "tips": [
+      "七菜一湯，不用點菜，三個人剛好"
+     ]
     },
     {
      "id": "d1-15",
-     "time": "19:00",
-     "endTime": "19:40",
+     "time": "19:40",
+     "endTime": "20:10",
      "segment": "night",
      "kind": "sight",
      "title": "神農街看燈籠",
@@ -357,21 +421,31 @@
      },
      "pay": "free",
      "transit": {
-      "mode": "car",
-      "detail": "開車或計程車約 10 分（估計），走路約 20 分",
-      "minutes": 10
+      "mode": "walk",
+      "detail": "約 7 分",
+      "minutes": 7
      },
      "tips": [
-      "累了就跳過，直接回民宿"
+      "累了就跳過，直接叫車回民宿"
      ]
     },
     {
      "id": "d1-16",
-     "time": "19:50",
+     "time": "20:20",
      "endTime": "21:00",
      "segment": "night",
      "kind": "free",
      "title": "回民宿早點睡",
+     "cost": {
+      "min": 85,
+      "max": 120
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "計程車約 5 分（估計），走路約 18 分",
+      "minutes": 5
+     },
      "desc": "明天要開山路，爸爸睡飽最重要。"
     }
    ]
@@ -384,8 +458,8 @@
    "title": "鳳梨酥、綠色隧道，下午上杉林溪",
    "summary": "一路往山上走，每段最長 72 分。記得 16:15 前離開杉林溪，山路沒有路燈。",
    "costEstimate": {
-    "min": 4100,
-    "max": 6100
+    "min": 4600,
+    "max": 6700
    },
    "tipIds": [],
    "items": [
@@ -605,7 +679,7 @@
      },
      "transit": {
       "mode": "car",
-      "detail": "很近，走路或開車都可以，問民宿哪個好走",
+      "detail": "約 5 分，1.3 公里",
       "minutes": 5
      },
      "cutoff": {
@@ -619,16 +693,38 @@
      "endTime": "19:20",
      "segment": "night",
      "kind": "meal",
-     "title": "晚餐：在妖怪村吃",
+     "title": "晚餐：青山食堂（在妖怪村裡）",
      "spotId": "monster-dinner",
      "cost": {
-      "min": 800,
-      "max": 1200
+      "min": 1350,
+      "max": 1750
      },
-     "pay": "cash",
+     "pay": "card",
+     "alts": [
+      "xigu"
+     ],
+     "cutoff": {
+      "time": "19:20",
+      "label": "是最後點餐時間"
+     },
      "tips": [
-      "平日晚上選擇不多，入住時先問民宿老闆哪家有開"
+      "點主廚手路菜，加錢換成火鍋最暖",
+      "兩家都沒開的話，跟民宿老闆問附近哪裡有吃的"
      ]
+    },
+    {
+     "id": "d2-15",
+     "time": "19:30",
+     "endTime": "21:00",
+     "segment": "night",
+     "kind": "free",
+     "title": "回民宿休息",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5 分",
+      "minutes": 5
+     },
+     "desc": "山上晚上很冷，洗個熱水澡早點睡。沒有雲的話，出來看一下星星。明天 07:30 吃早餐。"
     }
    ]
   },
@@ -638,10 +734,10 @@
    "weekday": "五",
    "kanji": "歸",
    "title": "集集、車埕、日月潭，回宜蘭老家",
-   "summary": "早上三個點都很近，每段不到 40 分。13:50 從日月潭出發，沿路停三次，進雪山隧道前在石碇上廁所。",
+   "summary": "早上三個點都很近，每段不到 40 分。13:50 從日月潭出發，沿路停三次，進雪山隧道前在石碇上廁所，晚餐可以在壯圍吃海鮮。",
    "costEstimate": {
-    "min": 1200,
-    "max": 2400
+    "min": 2300,
+    "max": 4000
    },
    "tipIds": [],
    "items": [
@@ -653,6 +749,9 @@
      "kind": "meal",
      "title": "民宿早餐",
      "pay": "paid",
+     "tips": [
+      "備案：不夠吃，鹿谷街上有便利商店，集集車站前有炸香蕉"
+     ],
      "desc": "房價已經含早餐。吃完上廁所、把行李搬上車。"
     },
     {
@@ -745,8 +844,14 @@
      },
      "pay": "cash",
      "alts": [
+      "riyue",
       "muchafang"
-     ]
+     ],
+     "booking": {
+      "required": true,
+      "packId": "pk-afeng",
+      "note": "前一天打 **049-2855005** 訂位"
+     }
     },
     {
      "id": "d3-08",
@@ -894,25 +999,51 @@
     {
      "id": "d3-16",
      "time": "17:35",
-     "endTime": "18:15",
+     "endTime": "18:20",
      "segment": "night",
      "kind": "transit",
-     "title": "石碇 → 宜蘭壯圍老家",
+     "title": "石碇 → 壯圍吃晚餐",
      "transit": {
       "mode": "car",
-      "detail": "約 32 分，星期五傍晚會塞，可能要更久",
-      "minutes": 32
+      "detail": "約 31 分，37 公里。星期五傍晚會塞，可能要更久",
+      "minutes": 31
      },
-     "restLeg": "d3-g"
+     "restLeg": "d3-g",
+     "mapQuery": "壯圍海之味餐廳"
     },
     {
      "id": "d3-17",
-     "time": "18:15",
+     "time": "18:20",
+     "endTime": "19:25",
+     "segment": "night",
+     "kind": "meal",
+     "title": "晚餐：海之味，或回家吃",
+     "spotId": "haizhiwei",
+     "cost": {
+      "min": 1100,
+      "max": 1600
+     },
+     "pay": "cash",
+     "alts": [
+      "jixiang"
+     ],
+     "cutoff": {
+      "time": "19:00",
+      "label": "前到不了，就改吉祥客棧（開到 20:30）"
+     },
+     "tips": [
+      "在石碇服務區先打電話，說大約幾點到",
+      "家裡有煮就直接回家，這一餐跳過"
+     ]
+    },
+    {
+     "id": "d3-18",
+     "time": "19:30",
      "endTime": null,
      "segment": "night",
      "kind": "free",
      "title": "回到老家",
-     "desc": "三天平安開完。星期五傍晚國道 5 號往宜蘭容易塞，出發前先看 1968，先跟家裡說會晚一點吃飯。"
+     "desc": "三天平安開完。出發前先看 1968，塞車的話先跟家裡說會晚一點。"
     }
    ]
   }

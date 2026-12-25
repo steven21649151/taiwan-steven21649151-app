@@ -6,10 +6,10 @@
   {
    "n": 1,
    "title": "老城區看館，下午早點休息",
-   "summary": "早上改搭計程車，看文學館和司法博物館；中午車子來接，去安平吃牛肉湯。",
+   "summary": "早上改搭計程車，看文學館和司法博物館；中午車子來接，去安平吃牛肉湯、看樹屋，下午在林百貨裡面逛。",
    "costEstimate": {
-    "min": 1700,
-    "max": 2500
+    "min": 3500,
+    "max": 5200
    },
    "items": [
     {
@@ -108,7 +108,8 @@
      },
      "pay": "cash",
      "alts": [
-      "zhoushi"
+      "zhoushi",
+      "chenjia"
      ]
     },
     {
@@ -140,26 +141,62 @@
      "endTime": "15:10",
      "segment": "afternoon",
      "kind": "transit",
-     "title": "安平 → 4 Design Inn",
+     "title": "安平 → 臺灣文學館停車場",
      "transit": {
       "mode": "car",
-      "detail": "約 15–20 分",
-      "minutes": 20
+      "detail": "約 14–20 分",
+      "minutes": 18
      },
      "restLeg": "r1-c",
-     "mapQuery": "台南市北區成功路96號"
+     "mapQuery": "國立臺灣文學館地下停車場"
+    },
+    {
+     "id": "r1-14",
+     "time": "15:15",
+     "endTime": "16:15",
+     "segment": "afternoon",
+     "kind": "shopping",
+     "title": "林百貨慢慢逛，五樓坐一下",
+     "spotId": "hayashi",
+     "cost": {
+      "min": 0,
+      "max": 500
+     },
+     "pay": "card",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 4 分（估計），帶傘",
+      "minutes": 4
+     }
+    },
+    {
+     "id": "r1-15",
+     "time": "16:20",
+     "endTime": "16:35",
+     "segment": "afternoon",
+     "kind": "transit",
+     "title": "臺灣文學館停車場 → 4 Design Inn",
+     "transit": {
+      "mode": "car",
+      "detail": "約 5–10 分",
+      "minutes": 10
+     },
+     "restLeg": "r1-d",
+     "mapQuery": "台南市北區成功路96號",
+     "cost": {
+      "min": 100,
+      "max": 200
+     },
+     "pay": "cash"
     },
     {
      "id": "r1-13",
-     "time": "15:10",
-     "endTime": "17:45",
+     "time": "16:35",
+     "endTime": "18:05",
      "segment": "afternoon",
      "kind": "hotel",
      "title": "入住 4 Design Inn，休息",
      "spotId": "hotel-4design",
-     "tips": [
-      "還不能入住的話，先放行李，去附近找間咖啡店坐"
-     ],
      "booking": {
       "required": true,
       "packId": "pk-call-4d",
@@ -179,8 +216,8 @@
    "title": "鳳梨酥、看斷層，不上杉林溪",
    "summary": "下雨或起霧就不開杉林溪那段山路，改看室內的車籠埔斷層保存園區，下午直接到溪頭住。",
    "costEstimate": {
-    "min": 3200,
-    "max": 5100
+    "min": 3800,
+    "max": 5600
    },
    "items": [
     {
@@ -308,6 +345,9 @@
     },
     {
      "ref": "d2-14"
+    },
+    {
+     "ref": "d2-15"
     }
    ]
   },
@@ -316,8 +356,8 @@
    "title": "車埕、向山看湖，回宜蘭老家",
    "summary": "跳過集集和水社碼頭，留在室內。進雪山隧道前記得在石碇上廁所。",
    "costEstimate": {
-    "min": 1200,
-    "max": 2200
+    "min": 2300,
+    "max": 3800
    },
    "items": [
     {
@@ -408,6 +448,9 @@
     },
     {
      "ref": "d3-17"
+    },
+    {
+     "ref": "d3-18"
     }
    ]
   }
