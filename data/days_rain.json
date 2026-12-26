@@ -6,10 +6,10 @@
   {
    "n": 1,
    "title": "老城區看館，下午早點休息",
-   "summary": "早上改搭計程車，看文學館和司法博物館；中午車子來接，去安平吃牛肉湯、看樹屋，下午在林百貨裡面逛。",
+   "summary": "早上改搭計程車，看文學館和林百貨；中午車子來接，去安平吃擔仔麵和牛肉湯、看樹屋、買蜜餞，早點回民宿休息。",
    "costEstimate": {
-    "min": 3500,
-    "max": 5200
+    "min": 3600,
+    "max": 5800
    },
    "items": [
     {
@@ -44,7 +44,7 @@
     {
      "id": "r1-05",
      "time": "09:35",
-     "endTime": "10:45",
+     "endTime": "10:55",
      "segment": "morning",
      "kind": "sight",
      "title": "國立臺灣文學館",
@@ -62,22 +62,25 @@
     },
     {
      "id": "r1-06",
-     "time": "10:55",
+     "time": "11:00",
      "endTime": "12:00",
      "segment": "morning",
-     "kind": "sight",
-     "title": "司法博物館",
-     "spotId": "judicial-museum",
+     "kind": "shopping",
+     "title": "林百貨慢慢逛，五樓坐一下",
+     "spotId": "hayashi",
      "cost": {
       "min": 0,
-      "max": 0
+      "max": 500
      },
-     "pay": "free",
+     "pay": "card",
      "transit": {
       "mode": "walk",
-      "detail": "走路約 10 分（估計）",
-      "minutes": 10
-     }
+      "detail": "約 2–4 分，帶傘",
+      "minutes": 4
+     },
+     "tips": [
+      "11:00 開門，一開就進去人最少"
+     ]
     },
     {
      "id": "r1-07",
@@ -85,28 +88,53 @@
      "endTime": "12:20",
      "segment": "noon",
      "kind": "transit",
-     "title": "車子來司法博物館接，去安平",
+     "title": "車子來林百貨接，去安平",
      "transit": {
       "mode": "car",
-      "detail": "約 16–20 分。約在府前路門口上車",
-      "minutes": 18
+      "detail": "約 15 分。約在忠義路門口上車",
+      "minutes": 15
      },
      "restLeg": "r1-b",
-     "mapQuery": "文章牛肉湯 安平總店"
+     "mapQuery": "安平薛家擔仔麵"
     },
     {
      "id": "r1-08",
      "time": "12:20",
-     "endTime": "13:15",
+     "endTime": "12:55",
      "segment": "noon",
      "kind": "meal",
-     "title": "午餐：文章牛肉湯",
-     "spotId": "wenzhang",
+     "title": "午餐第一家：薛家擔仔麵",
+     "spotId": "xuejia",
      "cost": {
-      "min": 700,
-      "max": 1000
+      "min": 200,
+      "max": 400
      },
      "pay": "cash",
+     "alts": [
+      "shijingjiu"
+     ],
+     "tips": [
+      "座位不多，滿了就先去吃牛肉湯"
+     ]
+    },
+    {
+     "id": "r1-10",
+     "time": "13:00",
+     "endTime": "13:40",
+     "segment": "noon",
+     "kind": "meal",
+     "title": "午餐第二家：文章牛肉湯",
+     "spotId": "wenzhang",
+     "cost": {
+      "min": 500,
+      "max": 800
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 2 分",
+      "minutes": 2
+     },
      "alts": [
       "zhoushi",
       "chenjia"
@@ -114,8 +142,8 @@
     },
     {
      "id": "r1-09",
-     "time": "13:25",
-     "endTime": "14:40",
+     "time": "13:50",
+     "endTime": "15:00",
      "segment": "afternoon",
      "kind": "sight",
      "title": "安平樹屋・德記洋行",
@@ -132,66 +160,50 @@
      },
      "tips": [
       "室內比較多，地上濕的時候樹根和台階會滑",
-      "雨很大就直接回民宿休息"
+      "雨很大就跳過，買完蜜餞直接回民宿"
      ]
     },
     {
-     "id": "r1-12",
-     "time": "14:45",
-     "endTime": "15:10",
-     "segment": "afternoon",
-     "kind": "transit",
-     "title": "安平 → 臺灣文學館停車場",
-     "transit": {
-      "mode": "car",
-      "detail": "約 14–20 分",
-      "minutes": 18
-     },
-     "restLeg": "r1-c",
-     "mapQuery": "國立臺灣文學館地下停車場"
-    },
-    {
-     "id": "r1-14",
-     "time": "15:15",
-     "endTime": "16:15",
+     "id": "r1-11",
+     "time": "15:10",
+     "endTime": "15:35",
      "segment": "afternoon",
      "kind": "shopping",
-     "title": "林百貨慢慢逛，五樓坐一下",
-     "spotId": "hayashi",
+     "title": "舊李合興蜜餞",
+     "spotId": "lihexing",
      "cost": {
-      "min": 0,
+      "min": 200,
       "max": 500
      },
-     "pay": "card",
      "transit": {
-      "mode": "walk",
-      "detail": "約 4 分（估計），帶傘",
-      "minutes": 4
+      "mode": "car",
+      "detail": "約 3 分（估計）；走路約 8 分",
+      "minutes": 3
      }
     },
     {
      "id": "r1-15",
-     "time": "16:20",
-     "endTime": "16:35",
+     "time": "15:40",
+     "endTime": "16:05",
      "segment": "afternoon",
      "kind": "transit",
-     "title": "臺灣文學館停車場 → 4 Design Inn",
+     "title": "安平 → 4 Design Inn",
      "transit": {
       "mode": "car",
-      "detail": "約 5–10 分",
-      "minutes": 10
+      "detail": "約 18 分",
+      "minutes": 18
      },
-     "restLeg": "r1-d",
+     "restLeg": "r1-c",
      "mapQuery": "台南市北區成功路96號",
      "cost": {
-      "min": 100,
-      "max": 200
+      "min": 50,
+      "max": 100
      },
      "pay": "cash"
     },
     {
      "id": "r1-13",
-     "time": "16:35",
+     "time": "16:05",
      "endTime": "18:05",
      "segment": "afternoon",
      "kind": "hotel",

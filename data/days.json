@@ -1,15 +1,15 @@
 {
  "_meta": {
-  "version": "4.0",
-  "updated": "2026-12-25",
-  "source": "10_詳細行程_v4.md",
+  "version": "5.0",
+  "updated": "2026-12-26",
+  "source": "10_詳細行程_v5.md",
   "cost": "新台幣，三個人合計",
   "restLeg": "對應 rest.json 的 legs[].id"
  },
  "budget": {
   "totalTwd": 18400,
-  "asOf": "2026-12-25",
-  "source": "10_詳細行程_v4.md「04 預算」",
+  "asOf": "2026-12-26",
+  "source": "10_詳細行程_v5.md「04 預算」",
   "note": "三個人合計，全部新台幣，從到台南開始算",
   "lines": [
    {
@@ -19,7 +19,7 @@
     "prepaid": true
    },
    {
-    "label": "餐費（三人，八餐）",
+    "label": "餐費（三人，三天）",
     "short": "餐費",
     "twd": 8300
    },
@@ -52,10 +52,10 @@
    "weekday": "三",
    "kanji": "南",
    "title": "早上搭公車逛安平，下午逛府城老街區",
-   "summary": "8:00 到台南火車站。早上搭公車去安平，中午車子來安平古堡接。下午先看大鯨魚，再停一次車，走路逛林百貨、司法博物館和孔廟，晚上吃老房子台菜。",
+   "summary": "8:00 到台南火車站。早上搭公車逛安平，買百年老店的蜜餞，中午吃擔仔麵，車子來會合。下午看大鯨魚，再停一次車，走路逛林百貨和孔廟，晚上吃老房子台菜。",
    "costEstimate": {
-    "min": 3500,
-    "max": 5800
+    "min": 3700,
+    "max": 6200
    },
    "tipIds": [],
    "items": [
@@ -173,56 +173,80 @@
     {
      "id": "d1-08",
      "time": "12:05",
-     "endTime": "12:25",
+     "endTime": "12:35",
      "segment": "noon",
      "kind": "shopping",
-     "title": "安平老街",
-     "spotId": "anping-street",
+     "title": "安平老街、百年蜜餞店",
+     "spotId": "lihexing",
      "cost": {
-      "min": 0,
-      "max": 300
+      "min": 200,
+      "max": 500
      },
      "transit": {
       "mode": "walk",
-      "detail": "就在古堡旁邊",
-      "minutes": 3
+      "detail": "從古堡走約 5 分，邊走邊逛老街",
+      "minutes": 5
      },
      "tips": [
-      "先買蜜餞、蝦餅，午餐留到牛肉湯"
+      "直接走到延平街 41 號的**舊李合興蜜餞**，買完往安北路走，不用回頭"
      ]
     },
     {
      "id": "d1-09",
-     "time": "12:25",
-     "endTime": "12:35",
+     "time": "12:40",
+     "endTime": "13:15",
      "segment": "noon",
-     "kind": "free",
-     "title": "車子來安平古堡會合",
-     "desc": "約在古堡門口（國勝路 82 號）上車，不用回火車站。開到午餐的店約 4 分鐘。",
-     "mapQuery": "安平古堡"
+     "kind": "meal",
+     "title": "午餐第一家：薛家擔仔麵",
+     "spotId": "xuejia",
+     "cost": {
+      "min": 200,
+      "max": 400
+     },
+     "pay": "cash",
+     "transit": {
+      "mode": "walk",
+      "detail": "約 4 分",
+      "minutes": 4
+     },
+     "alts": [
+      "shijingjiu"
+     ],
+     "tips": [
+      "車子直接開來這裡會合：**安北路 84 號**",
+      "一個人先吃一小碗，下一家再喝牛肉湯；吃飽了就跳過下一家"
+     ]
     },
     {
      "id": "d1-10",
-     "time": "12:35",
-     "endTime": "13:30",
+     "time": "13:20",
+     "endTime": "14:00",
      "segment": "noon",
      "kind": "meal",
-     "title": "午餐：文章牛肉湯",
+     "title": "午餐第二家：文章牛肉湯",
      "spotId": "wenzhang",
      "cost": {
-      "min": 700,
-      "max": 1000
+      "min": 500,
+      "max": 800
      },
      "pay": "cash",
+     "transit": {
+      "mode": "car",
+      "detail": "約 2 分；走路約 7 分",
+      "minutes": 2
+     },
      "alts": [
       "zhoushi",
       "chenjia"
+     ],
+     "tips": [
+      "三個人點兩碗湯、一盤炒牛肉分著吃就好"
      ]
     },
     {
      "id": "d1-11",
-     "time": "13:30",
-     "endTime": "13:40",
+     "time": "14:00",
+     "endTime": "14:05",
      "segment": "afternoon",
      "kind": "transit",
      "title": "文章牛肉湯 → 大魚的祝福",
@@ -236,8 +260,8 @@
     },
     {
      "id": "d1-12",
-     "time": "13:40",
-     "endTime": "14:05",
+     "time": "14:05",
+     "endTime": "14:30",
      "segment": "afternoon",
      "kind": "sight",
      "title": "大魚的祝福：走進鯨魚肚子",
@@ -254,14 +278,14 @@
     },
     {
      "id": "d1-13",
-     "time": "14:05",
-     "endTime": "14:30",
+     "time": "14:30",
+     "endTime": "14:50",
      "segment": "afternoon",
      "kind": "transit",
      "title": "安平 → 臺灣文學館停車場",
      "transit": {
       "mode": "car",
-      "detail": "約 14 分，5 公里。停友愛街的**臺灣文學館地下停車場**，後面三個點都用走的",
+      "detail": "約 14 分，5 公里。停友愛街的**臺灣文學館地下停車場**，林百貨和孔廟都用走的",
       "minutes": 14
      },
      "restLeg": "d1-c",
@@ -269,8 +293,8 @@
     },
     {
      "id": "d1-20",
-     "time": "14:35",
-     "endTime": "15:10",
+     "time": "14:55",
+     "endTime": "15:50",
      "segment": "afternoon",
      "kind": "shopping",
      "title": "林百貨：頂樓小神社、伴手禮",
@@ -282,43 +306,18 @@
      "pay": "card",
      "transit": {
       "mode": "walk",
-      "detail": "約 4 分（估計）",
+      "detail": "約 2–4 分",
       "minutes": 4
      },
      "tips": [
-      "先坐電梯到頂樓，再一層一層走下來"
-     ]
-    },
-    {
-     "id": "d1-21",
-     "time": "15:20",
-     "endTime": "16:15",
-     "segment": "afternoon",
-     "kind": "sight",
-     "title": "司法博物館",
-     "spotId": "judicial-museum",
-     "cost": {
-      "min": 0,
-      "max": 0
-     },
-     "pay": "free",
-     "transit": {
-      "mode": "walk",
-      "detail": "約 6 分",
-      "minutes": 6
-     },
-     "cutoff": {
-      "time": "17:00",
-      "label": "關門"
-     },
-     "tips": [
-      "有椅子、有冷氣，爸媽可以坐著休息"
+      "先坐電梯到頂樓，再一層一層走下來",
+      "五樓可以坐下來喝咖啡，爸爸休息一下"
      ]
     },
     {
      "id": "d1-17",
-     "time": "16:25",
-     "endTime": "17:10",
+     "time": "16:00",
+     "endTime": "16:50",
      "segment": "afternoon",
      "kind": "sight",
      "title": "孔廟、府中街",
@@ -330,8 +329,8 @@
      "pay": "cash",
      "transit": {
       "mode": "walk",
-      "detail": "約 9 分",
-      "minutes": 9
+      "detail": "約 7 分",
+      "minutes": 7
      },
      "tips": [
       "下午點心：**莉莉水果店** 的水果冰",
@@ -340,8 +339,8 @@
     },
     {
      "id": "d1-18",
-     "time": "17:15",
-     "endTime": "17:30",
+     "time": "16:55",
+     "endTime": "17:10",
      "segment": "afternoon",
      "kind": "transit",
      "title": "臺灣文學館停車場 → 4 Design Inn",
@@ -360,7 +359,7 @@
     },
     {
      "id": "d1-19",
-     "time": "17:30",
+     "time": "17:10",
      "endTime": "18:05",
      "segment": "afternoon",
      "kind": "hotel",
